@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="bgGlow" cx="72%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#1e6bff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#030407" stop-opacity="1" />
+    </radialGradient>
+    <linearGradient id="chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="50%" stop-color="#7cb8ff" />
+      <stop offset="100%" stop-color="#1e6bff" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#030407" />
+  <rect width="1200" height="630" fill="url(#bgGlow)" />
+  <circle cx="880" cy="315" r="170" fill="none" stroke="url(#chrome)" stroke-width="26" opacity="0.85" />
+  <text x="90" y="235" fill="#4da6ff" font-family="monospace" font-size="22" letter-spacing="6">VATILOZ CREATIVE STUDIO</text>
+  <text x="90" y="315" fill="#f3f7ff" font-family="sans-serif" font-weight="800" font-size="54">WE DON'T JUST CREATE.</text>
+  <text x="90" y="385" fill="#7cb8ff" font-family="sans-serif" font-weight="800" font-size="54">IMPOSSIBLE TO IGNORE.</text>
+  <text x="90" y="455" fill="#9aa7bf" font-family="monospace" font-size="20">AI VIDEO · MOTION DESIGN · 3D/CGI · WEB EXPERIENCES</text>
+</svg>

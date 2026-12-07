@@ -2,15 +2,18 @@ import { useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export function FaqSection() {
-  const { t } = useLanguage();
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const { lang, t } = useLanguage();
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [showAllFaq, setShowAllFaq] = useState(false);
+
+  const visibleItems = showAllFaq ? t.faq.items : t.faq.items.slice(0, 4);
 
   const toggleItem = (idx: number) => {
     setOpenIndex((prev) => (prev === idx ? null : idx));
   };
 
   return (
-    <section id="faq" className="studio-section faq-section">
+    <section id="faq" className="studio-section studio-section--compact faq-section">
       <div className="section-container">
         <div className="section-header">
           <div>
@@ -21,7 +24,7 @@ export function FaqSection() {
         </div>
 
         <div className="faq-list">
-          {t.faq.items.map((item, idx) => {
+          {visibleItems.map((item, idx) => {
             const isOpen = openIndex === idx;
             const panelId = `faq-panel-${item.num}`;
             const btnId = `faq-btn-${item.num}`;
@@ -61,6 +64,25 @@ export function FaqSection() {
             );
           })}
         </div>
+
+        {t.faq.items.length > 4 && (
+          <div className="faq-expand-bar">
+            <button
+              type="button"
+              className="package-details-toggle"
+              aria-expanded={showAllFaq}
+              onClick={() => setShowAllFaq((prev) => !prev)}
+            >
+              {showAllFaq
+                ? lang === 'es'
+                  ? 'VER MENOS PREGUNTAS −'
+                  : 'SHOW FEWER QUESTIONS −'
+                : lang === 'es'
+                  ? `VER LAS ${t.faq.items.length} PREGUNTAS +`
+                  : `SHOW ALL ${t.faq.items.length} QUESTIONS +`}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  FEATURED_PROJECT_IDS,
   PORTFOLIO_CATEGORIES,
   PORTFOLIO_PROJECTS,
   type PortfolioCategoryId,
@@ -10,15 +11,21 @@ import { ProjectVisual } from './ProjectVisual';
 
 interface PortfolioSectionProps {
   onOpenProject: (projectId: string) => void;
+  onEnterUniverse?: () => void;
 }
 
-export function PortfolioSection({ onOpenProject }: PortfolioSectionProps) {
+export function PortfolioSection({ onOpenProject, onEnterUniverse }: PortfolioSectionProps) {
   const { lang, t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<'all' | PortfolioCategoryId>('all');
+  const [showAllProjects, setShowAllProjects] = useState(false);
 
-  const filteredProjects =
+  const featuredSet = new Set<string>(FEATURED_PROJECT_IDS);
+
+  const visibleProjects =
     activeCategory === 'all'
-      ? PORTFOLIO_PROJECTS
+      ? showAllProjects
+        ? PORTFOLIO_PROJECTS
+        : PORTFOLIO_PROJECTS.filter((p) => featuredSet.has(p.id))
       : PORTFOLIO_PROJECTS.filter((p) => p.categoryId === activeCategory);
 
   const getNatureBadge = (nature: PortfolioProject['nature']) => {
@@ -37,6 +44,12 @@ export function PortfolioSection({ onOpenProject }: PortfolioSectionProps) {
             <h2 className="section-title">{t.portfolio.title}</h2>
             <p className="section-lead">{t.portfolio.subtitle}</p>
           </div>
+          {onEnterUniverse && (
+            <button type="button" className="nav-universe-btn" onClick={onEnterUniverse}>
+              <span className="nav-universe-dot" aria-hidden="true" />
+              <span>{t.nav.universe}</span>
+            </button>
+          )}
         </div>
 
         {/* Category Filters */}
@@ -66,13 +79,15 @@ export function PortfolioSection({ onOpenProject }: PortfolioSectionProps) {
 
         {/* Portfolio Grid with Varied Aspect Ratios */}
         <div className="works-grid">
-          {filteredProjects.map((project) => {
+          {visibleProjects.map((project, idx) => {
             const cat = PORTFOLIO_CATEGORIES.find((c) => c.id === project.categoryId);
+            const isExtraCard = activeCategory === 'all' && showAllProjects && !featuredSet.has(project.id);
             return (
               <a
                 key={project.id}
                 href={`#project/${project.id}`}
-                className={`work-card work-card--${project.aspect}`}
+                className={`work-card work-card--${project.aspect} ${isExtraCard ? 'work-card--reveal' : ''}`}
+                style={isExtraCard ? { animationDelay: `${Math.max(0, idx - 3) * 60}ms` } : undefined}
                 onClick={(e) => {
                   e.preventDefault();
                   onOpenProject(project.id);
@@ -100,6 +115,26 @@ export function PortfolioSection({ onOpenProject }: PortfolioSectionProps) {
             );
           })}
         </div>
+
+        {activeCategory === 'all' && PORTFOLIO_PROJECTS.length > FEATURED_PROJECT_IDS.length && (
+          <div className="portfolio-expand-bar">
+            <button
+              type="button"
+              className="mag-btn mag-btn--secondary portfolio-expand-btn"
+              aria-expanded={showAllProjects}
+              onClick={() => setShowAllProjects((prev) => !prev)}
+            >
+              <span className="mag-btn__content">
+                <span className="mag-btn__dot" />
+                <span>
+                  {showAllProjects
+                    ? t.portfolio.showLess
+                    : `${t.portfolio.exploreAll} (${PORTFOLIO_PROJECTS.length})`}
+                </span>
+              </span>
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

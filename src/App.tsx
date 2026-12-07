@@ -9,7 +9,6 @@ import { Navbar } from './components/Navbar';
 import { ShowreelSection } from './components/ShowreelSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { ServicesSection } from './components/ServicesSection';
-import { PackagesSection } from './components/PackagesSection';
 import { ProcessAndLabSection } from './components/ProcessAndLabSection';
 import { AboutAgencyTrustSection } from './components/AboutAgencyTrustSection';
 import { FaqSection } from './components/FaqSection';
@@ -226,7 +225,7 @@ function StudioExperience() {
         <WebGLFallback />
       )}
 
-      <Navbar onEnterUniverse={openUniverse} />
+      <Navbar />
 
       <main className="studio-main">
         {/* 01 // HERO */}
@@ -246,19 +245,21 @@ function StudioExperience() {
               </span>
             </h1>
 
+            <p className="hero-disciplines hero-reveal">{t.hero.disciplines}</p>
+
             <p className="hero-subcopy hero-reveal">{t.hero.subcopy}</p>
 
             <div className="hero-actions hero-reveal">
               <MagneticButton
                 variant="primary"
-                href="#work"
+                href="#contact"
                 reducedMotion={prefersReducedMotion}
               >
                 {t.hero.ctaPrimary}
               </MagneticButton>
               <MagneticButton
                 variant="secondary"
-                href="#contact"
+                href="#showreel"
                 reducedMotion={prefersReducedMotion}
               >
                 {t.hero.ctaSecondary}
@@ -285,13 +286,11 @@ function StudioExperience() {
         <ShowreelSection reducedMotion={prefersReducedMotion} />
 
         {/* 03 // PORTFOLIO (6 CATEGORIES + CASE STUDY ROUTES) */}
-        <PortfolioSection onOpenProject={openProjectPage} />
+        <PortfolioSection onOpenProject={openProjectPage} onEnterUniverse={openUniverse} />
 
-        {/* 04 // SERVICES (6 EDITORIAL OFFERS) */}
-        <ServicesSection onSelectService={navigateToInquiryWithType} />
-
-        {/* 05 // SOLUTIONS & PACKAGES */}
-        <PackagesSection
+        {/* 04 // SERVICES & CREATIVE SOLUTIONS */}
+        <ServicesSection
+          onSelectService={navigateToInquiryWithType}
           onSelectPackage={(packageTitle, projectType) =>
             navigateToInquiryWithType(projectType, packageTitle)
           }

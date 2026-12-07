@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface ProcessAndLabSectionProps {
@@ -5,12 +6,13 @@ interface ProcessAndLabSectionProps {
 }
 
 export function ProcessAndLabSection({ onEnterUniverse }: ProcessAndLabSectionProps) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const [showLab, setShowLab] = useState(false);
 
   return (
     <>
       {/* 05 // COMMERCIAL PROCESS */}
-      <section id="process" className="studio-section process-section">
+      <section id="process" className="studio-section studio-section--compact process-section">
         <div className="section-container">
           <div className="section-header">
             <div>
@@ -35,48 +37,67 @@ export function ProcessAndLabSection({ onEnterUniverse }: ProcessAndLabSectionPr
         </div>
       </section>
 
-      {/* 06 // DIGITAL LAB (EXPERIMENTAL R&D) */}
-      <section id="lab" className="studio-section lab-section">
+      {/* 06 // DIGITAL LAB (COMPACT SECONDARY ENTRY) */}
+      <section id="lab" className="studio-section studio-section--compact lab-section">
         <div className="section-container">
-          <div className="section-header">
-            <div>
-              <div className="section-index">{t.lab.index}</div>
-              <h2 className="section-title">{t.lab.title}</h2>
-              <p className="section-lead">{t.lab.subtitle}</p>
-            </div>
-            <span className="nature-badge">{t.lab.badge}</span>
-          </div>
-
-          <div className="lab-grid">
-            {t.lab.items.map((item) => (
-              <article key={item.id} className="lab-card">
-                <div className="lab-card__top">
-                  <span className="lab-card__code">{item.code}</span>
-                  <span className="lab-card__disc">{item.discipline}</span>
-                </div>
-                <h3 className="lab-card__title">{item.title}</h3>
-                <p className="lab-card__desc">{item.description}</p>
-                <div className="lab-card__stack">{item.stack}</div>
-              </article>
-            ))}
-          </div>
-
           <div className="lab-universe-banner">
             <div className="lab-universe-banner__copy">
-              <div className="section-index">{t.universe.title}</div>
+              <div className="section-index">
+                {t.lab.index} · {t.lab.badge}
+              </div>
+              <h2 className="lab-compact-title">{t.lab.title}</h2>
               <p className="lab-universe-banner__desc">{t.lab.enterUniverseDesc}</p>
             </div>
-            <button
-              type="button"
-              className="mag-btn mag-btn--primary"
-              onClick={onEnterUniverse}
-            >
-              <span className="mag-btn__content">
-                <span className="mag-btn__dot" />
-                <span>{t.lab.enterUniverse}</span>
-              </span>
-            </button>
+
+            <div className="lab-compact-actions">
+              <button
+                type="button"
+                className="mag-btn mag-btn--primary"
+                onClick={onEnterUniverse}
+              >
+                <span className="mag-btn__content">
+                  <span className="mag-btn__dot" />
+                  <span>{t.lab.enterUniverse}</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                className="mag-btn mag-btn--secondary"
+                aria-expanded={showLab}
+                onClick={() => setShowLab((prev) => !prev)}
+              >
+                <span className="mag-btn__content">
+                  <span className="mag-btn__dot" />
+                  <span>
+                    {showLab
+                      ? lang === 'es'
+                        ? 'OCULTAR LAB'
+                        : 'HIDE LAB'
+                      : lang === 'es'
+                        ? `VER EXPERIMENTOS (${t.lab.items.length})`
+                        : `EXPLORE R&D LAB (${t.lab.items.length})`}
+                  </span>
+                </span>
+              </button>
+            </div>
           </div>
+
+          {showLab && (
+            <div className="lab-grid lab-grid--expanded">
+              {t.lab.items.map((item) => (
+                <article key={item.id} className="lab-card">
+                  <div className="lab-card__top">
+                    <span className="lab-card__code">{item.code}</span>
+                    <span className="lab-card__disc">{item.discipline}</span>
+                  </div>
+                  <h3 className="lab-card__title">{item.title}</h3>
+                  <p className="lab-card__desc">{item.description}</p>
+                  <div className="lab-card__stack">{item.stack}</div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </>

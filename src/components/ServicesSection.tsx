@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface ServicesSectionProps {
   onSelectService: (projectType: string) => void;
+  onSelectPackage: (packageTitle: string, projectType: string) => void;
 }
 
 function ServiceVisualDiagram({ serviceId }: { serviceId: string }) {
@@ -83,8 +85,62 @@ function ServiceVisualDiagram({ serviceId }: { serviceId: string }) {
   );
 }
 
-export function ServicesSection({ onSelectService }: ServicesSectionProps) {
-  const { t } = useLanguage();
+export function ServicesSection({ onSelectService, onSelectPackage }: ServicesSectionProps) {
+  const { lang, t } = useLanguage();
+  const [expandedPkgId, setExpandedPkgId] = useState<string | null>(null);
+
+  const byId = new Map(t.services.items.map((item) => [item.id, item]));
+  const aiVideo = byId.get('ai-video');
+  const videoEditing = byId.get('video-editing');
+  const ugcAds = byId.get('ugc-ads');
+  const cgi3d = byId.get('3d-cgi');
+  const webDesign = byId.get('web-design');
+  const webApps = byId.get('web-apps');
+
+  const coreDisciplines = [
+    {
+      id: 'ai-video',
+      num: '01',
+      title: lang === 'es' ? 'CINE IA Y ANUNCIOS CREATIVOS' : 'AI FILM & CREATIVE ADS',
+      description: aiVideo?.description ?? '',
+      deliverables: [
+        ...(aiVideo?.deliverables.slice(0, 2) ?? []),
+        ...(videoEditing?.deliverables.slice(0, 2) ?? []),
+      ],
+      cta: aiVideo?.cta ?? 'CREATE WITH AI',
+      projectTypeValue: aiVideo?.projectTypeValue ?? 'AI Video',
+    },
+    {
+      id: 'ugc-ads',
+      num: '02',
+      title: lang === 'es' ? 'UGC Y CONTENIDO SOCIAL' : 'UGC & SOCIAL CONTENT',
+      description: ugcAds?.description ?? '',
+      deliverables: ugcAds?.deliverables.slice(0, 4) ?? [],
+      cta: ugcAds?.cta ?? 'CREATE MY ADS',
+      projectTypeValue: ugcAds?.projectTypeValue ?? 'UGC / Social Ads',
+    },
+    {
+      id: '3d-cgi',
+      num: '03',
+      title: lang === 'es' ? '3D Y CGI' : '3D & CGI',
+      description: cgi3d?.description ?? '',
+      deliverables: cgi3d?.deliverables.slice(0, 4) ?? [],
+      cta: cgi3d?.cta ?? 'CREATE A VISUAL EXPERIENCE',
+      projectTypeValue: cgi3d?.projectTypeValue ?? '3D / CGI',
+    },
+    {
+      id: 'web-design',
+      num: '04',
+      title: lang === 'es' ? 'EXPERIENCIAS WEB Y DISEÑO DIGITAL' : 'WEB EXPERIENCES & DIGITAL DESIGN',
+      description: webDesign?.description ?? '',
+      deliverables: [
+        ...(webDesign?.deliverables.slice(0, 2) ?? []),
+        ...(webApps?.deliverables.slice(0, 2) ?? []),
+      ],
+      cta: webDesign?.cta ?? 'BUILD MY WEBSITE',
+      projectTypeValue: webDesign?.projectTypeValue ?? 'Web Design',
+    },
+  ];
 
   return (
     <section id="services" className="studio-section services-section">
@@ -97,53 +153,125 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
           </div>
         </div>
 
-        <div className="services-editorial-list">
-          {t.services.items.map((service, index) => {
-            const isAlt = index % 2 === 1;
-            return (
-              <article
-                key={service.id}
-                className={`service-row service-row--${service.id} ${isAlt ? 'is-alt' : ''}`}
-              >
-                <div className="service-row__visual" aria-hidden="true">
-                  <div className="service-visual-frame">
-                    <span className="service-visual-num">{service.num}</span>
-                    <ServiceVisualDiagram serviceId={service.id} />
-                  </div>
+        <div className="services-core-grid">
+          {coreDisciplines.map((service) => (
+            <article key={service.id} className={`service-core-card service-row--${service.id}`}>
+              <div className="service-core-card__top">
+                <span className="service-row__eyebrow">SYS // {service.num}</span>
+                <div className="service-core-card__diagram" aria-hidden="true">
+                  <ServiceVisualDiagram serviceId={service.id} />
                 </div>
+              </div>
 
-                <div className="service-row__content">
-                  <div className="service-row__eyebrow">SYS // {service.num}</div>
-                  <h3 className="service-row__title">{service.title}</h3>
-                  <p className="service-row__desc">{service.description}</p>
+              <h3 className="service-core-card__title">{service.title}</h3>
+              <p className="service-core-card__desc">{service.description}</p>
 
-                  <div className="service-deliverables">
-                    <div className="service-deliverables__label">
-                      {t.services.deliverablesLabel}
-                    </div>
-                    <ul className="service-deliverables__list">
-                      {service.deliverables.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
+              <div className="service-deliverables">
+                <div className="service-deliverables__label">{t.services.deliverablesLabel}</div>
+                <ul className="service-deliverables__list">
+                  {service.deliverables.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="service-core-card__action">
+                <button
+                  type="button"
+                  className="mag-btn mag-btn--secondary"
+                  onClick={() => onSelectService(service.projectTypeValue)}
+                >
+                  <span className="mag-btn__content">
+                    <span className="mag-btn__dot" />
+                    <span>{service.cta}</span>
+                  </span>
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Unified Packages / Creative Solutions */}
+        <div id="packages" className="solutions-subblock">
+          <div className="solutions-subblock__header">
+            <div>
+              <div className="section-index">{t.packages.index}</div>
+              <h3 className="solutions-subblock__title">{t.packages.title}</h3>
+            </div>
+            <p className="solutions-subblock__subtitle">{t.packages.subtitle}</p>
+          </div>
+
+          <div className="packages-compact-grid">
+            {t.packages.items.map((pkg) => {
+              const isExpanded = expandedPkgId === pkg.id;
+              return (
+                <article key={pkg.id} className={`package-card package-card--compact ${isExpanded ? 'is-expanded' : ''}`}>
+                  <div className="package-card__top">
+                    <span className="package-card__num">{pkg.num}</span>
+                    <span className="package-card__quote-tag">{t.packages.pricingLabel}</span>
                   </div>
 
-                  <div className="service-row__action">
+                  <h4 className="package-card__title">{pkg.title}</h4>
+                  <p className="package-card__desc">{pkg.description}</p>
+
+                  <div className="package-card__audience">
+                    <span className="package-label">{t.packages.audienceLabel}</span>
+                    <p>{pkg.idealFor}</p>
+                  </div>
+
+                  {isExpanded && (
+                    <div className="package-card__cols package-card__details">
+                      <div>
+                        <div className="package-label">{t.packages.servicesLabel}</div>
+                        <ul className="package-list">
+                          {pkg.services.map((srv) => (
+                            <li key={srv}>{srv}</li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div>
+                        <div className="package-label">{t.packages.deliverablesLabel}</div>
+                        <ul className="package-list package-list--deliverables">
+                          {pkg.deliverables.map((del) => (
+                            <li key={del}>{del}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="package-card__footer package-card__footer--split">
                     <button
                       type="button"
-                      className="mag-btn mag-btn--secondary"
-                      onClick={() => onSelectService(service.projectTypeValue)}
+                      className="mag-btn mag-btn--primary"
+                      onClick={() => onSelectPackage(`${pkg.num} — ${pkg.title}`, pkg.projectTypeValue)}
                     >
                       <span className="mag-btn__content">
                         <span className="mag-btn__dot" />
-                        <span>{service.cta}</span>
+                        <span>{t.packages.cta}</span>
                       </span>
                     </button>
+
+                    <button
+                      type="button"
+                      className="package-details-toggle"
+                      aria-expanded={isExpanded}
+                      onClick={() => setExpandedPkgId((prev) => (prev === pkg.id ? null : pkg.id))}
+                    >
+                      {isExpanded
+                        ? lang === 'es'
+                          ? 'OCULTAR DETALLES −'
+                          : 'HIDE DETAILS −'
+                        : lang === 'es'
+                          ? 'VER ENTREGABLES +'
+                          : 'VIEW DELIVERABLES +'}
+                    </button>
                   </div>
-                </div>
-              </article>
-            );
-          })}
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

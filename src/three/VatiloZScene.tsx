@@ -57,7 +57,7 @@ function StudioRig({
     const py = prefersReducedMotion ? 0 : pointerRef.current.y;
 
     // Subtle organic camera drift + cursor parallax + scroll approach
-    const targetZ = THREE.MathUtils.lerp(isMobile ? 6.2 : 5.45, isMobile ? 5.6 : 4.72, scroll);
+    const targetZ = THREE.MathUtils.lerp(isMobile ? 7.0 : 5.45, isMobile ? 6.2 : 4.72, scroll);
     const targetX = px * 0.28 + (prefersReducedMotion ? 0 : Math.sin(t * 0.25) * 0.06);
     const targetY = py * 0.18 + (prefersReducedMotion ? 0 : Math.cos(t * 0.2) * 0.05);
 

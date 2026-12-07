@@ -23,6 +23,7 @@ export interface TranslationDictionary {
     line1: string;
     line2: string;
     line3: string;
+    disciplines: string;
     subcopy: string;
     ctaPrimary: string;
     ctaSecondary: string;
@@ -46,6 +47,8 @@ export interface TranslationDictionary {
     title: string;
     subtitle: string;
     allFilter: string;
+    exploreAll: string;
+    showLess: string;
     viewCase: string;
     closeModal: string;
     objective: string;
@@ -274,7 +277,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       services: 'SERVICES',
       lab: 'DIGITAL LAB',
       universe: 'UNIVERSE 3D',
-      about: 'ABOUT',
+      about: 'STUDIO',
       contact: 'CONTACT',
       startProject: 'START A PROJECT',
       studioTag: 'INDEPENDENT STUDIO // GLOBAL',
@@ -286,10 +289,11 @@ export const translations: Record<Language, TranslationDictionary> = {
       line1: "WE DON'T JUST CREATE.",
       line2: 'WE MAKE YOU',
       line3: 'IMPOSSIBLE TO IGNORE.',
+      disciplines: 'AI FILM • CREATIVE ADS • UGC • 3D/CGI • WEB EXPERIENCES',
       subcopy:
-        'VatiloZ creates powerful visual content, AI-driven advertising, cinematic experiences and premium digital products for brands ready to stand out.',
-      ctaPrimary: 'EXPLORE OUR WORK',
-      ctaSecondary: 'START A PROJECT',
+        'Creative studio crafting high-impact visual content and interactive digital experiences for brands, companies, and agencies.',
+      ctaPrimary: 'START A PROJECT',
+      ctaSecondary: 'WATCH SHOWREEL',
       telemetryLeft: 'VATILOZ // CREATIVE PRODUCTION & DIGITAL ART',
       telemetryEngine: 'RENDER',
       scroll: 'SCROLL',
@@ -313,6 +317,8 @@ export const translations: Record<Language, TranslationDictionary> = {
       subtitle:
         'Curated visual systems, commercial formats, and speculative concepts demonstrating our production range.',
       allFilter: 'ALL',
+      exploreAll: 'EXPLORE ALL PROJECTS',
+      showLess: 'SHOW LESS',
       viewCase: 'INSPECT CASE',
       closeModal: 'CLOSE',
       objective: 'CREATIVE OBJECTIVE',
@@ -890,10 +896,11 @@ export const translations: Record<Language, TranslationDictionary> = {
       line1: 'NO SOLO CREAMOS.',
       line2: 'TE HACEMOS',
       line3: 'IMPOSIBLE DE IGNORAR.',
+      disciplines: 'CINE IA • ANUNCIOS CREATIVOS • UGC • 3D/CGI • EXPERIENCIAS WEB',
       subcopy:
-        'VatiloZ crea contenido visual de alto impacto, publicidad impulsada por IA, experiencias cinematográficas y productos digitales premium para marcas listas para destacar.',
-      ctaPrimary: 'EXPLORAR PORTAFOLIO',
-      ctaSecondary: 'INICIAR PROYECTO',
+        'Estudio creativo que produce contenido visual de alto impacto y experiencias digitales interactivas para marcas, empresas y agencias.',
+      ctaPrimary: 'INICIAR PROYECTO',
+      ctaSecondary: 'VER SHOWREEL',
       telemetryLeft: 'VATILOZ // PRODUCCIÓN CREATIVA Y ARTE DIGITAL',
       telemetryEngine: 'MOTOR',
       scroll: 'DESLIZA',
@@ -917,6 +924,8 @@ export const translations: Record<Language, TranslationDictionary> = {
       subtitle:
         'Sistemas visuales, formatos comerciales y piezas conceptuales que muestran el alcance de producción del estudio.',
       allFilter: 'TODOS',
+      exploreAll: 'EXPLORAR TODOS LOS PROYECTOS',
+      showLess: 'MOSTRAR MENOS',
       viewCase: 'VER DETALLE',
       closeModal: 'CERRAR',
       objective: 'OBJETIVO CREATIVO',

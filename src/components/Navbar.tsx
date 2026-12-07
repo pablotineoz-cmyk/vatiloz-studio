@@ -1,13 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 
-const SECTION_IDS = ['hero', 'work', 'services', 'lab', 'about', 'contact'] as const;
+const SECTION_IDS = ['hero', 'work', 'services', 'about', 'contact'] as const;
 
-interface NavbarProps {
-  onEnterUniverse: () => void;
-}
-
-export function Navbar({ onEnterUniverse }: NavbarProps) {
+export function Navbar() {
   const { lang, setLang, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('hero');
@@ -34,10 +30,8 @@ export function Navbar({ onEnterUniverse }: NavbarProps) {
   }, []);
 
   const navItems = [
-    { id: 'hero', label: t.nav.home },
     { id: 'work', label: t.nav.work },
     { id: 'services', label: t.nav.services },
-    { id: 'lab', label: t.nav.lab },
     { id: 'about', label: t.nav.about },
     { id: 'contact', label: t.nav.contact },
   ];
@@ -63,10 +57,6 @@ export function Navbar({ onEnterUniverse }: NavbarProps) {
             {item.label}
           </a>
         ))}
-        <button type="button" className="nav-universe-btn" onClick={onEnterUniverse}>
-          <span className="nav-universe-dot" aria-hidden="true" />
-          <span>{t.nav.universe}</span>
-        </button>
       </nav>
 
       <div className="header-actions">
@@ -122,17 +112,6 @@ export function Navbar({ onEnterUniverse }: NavbarProps) {
               <span>{item.label}</span>
             </a>
           ))}
-          <button
-            type="button"
-            className="mobile-nav-link mobile-universe-link"
-            onClick={() => {
-              handleNavClick();
-              onEnterUniverse();
-            }}
-          >
-            <span className="mobile-nav-num">3D</span>
-            <span>{t.nav.universe}</span>
-          </button>
           <a href="#contact" className="mag-btn mag-btn--primary mobile-drawer-cta" onClick={handleNavClick}>
             <span className="mag-btn__content">
               <span className="mag-btn__dot" />

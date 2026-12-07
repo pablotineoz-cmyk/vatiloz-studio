@@ -410,8 +410,19 @@ body {
   text-shadow: 0 0 38px rgba(30, 107, 255, 0.28);
 }
 
+.hero-disciplines {
+  margin-top: 1.25rem;
+  margin-bottom: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(0.64rem, 0.9vw, 0.74rem);
+  letter-spacing: 0.16em;
+  line-height: 1.65;
+  text-transform: uppercase;
+  color: var(--chrome-silver);
+}
+
 .hero-subcopy {
-  margin-top: 1.5rem;
+  margin-top: 0.9rem;
   max-width: 500px;
   font-size: clamp(0.95rem, 1.1vw, 1.08rem);
   line-height: 1.65;
@@ -1690,12 +1701,17 @@ body {
 
 @media (max-width: 767px) {
   .hero-section {
-    justify-content: flex-end;
-    padding-bottom: 5.75rem;
+    justify-content: center;
+    padding-top: 5.75rem;
+    padding-bottom: 5rem;
+  }
+
+  .hero-actions {
+    margin-top: 1.5rem;
   }
 
   .hero-footer-bar {
-    bottom: 1.25rem;
+    bottom: 1.15rem;
   }
 }
 
@@ -3069,8 +3085,13 @@ body {
 
 @media (max-width: 767px) {
   .hero-content {
-    background: linear-gradient(to top, rgba(3, 4, 7, 0.92) 60%, rgba(3, 4, 7, 0.45) 88%, transparent);
-    padding-top: 1.25rem;
+    background: radial-gradient(
+      ellipse 115% 95% at 50% 50%,
+      rgba(3, 4, 7, 0.9) 42%,
+      rgba(3, 4, 7, 0.48) 80%,
+      transparent 100%
+    );
+    padding: 1.25rem 0;
   }
 
   .universe-bottom-rail {
@@ -3615,4 +3636,255 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+}
+
+/* =========================================================
+   PHASE 2 — COMMERCIAL UX & PORTFOLIO SIMPLIFICATION
+   ========================================================= */
+
+@keyframes vatilozFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.studio-section--compact {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+.work-card--reveal {
+  animation: vatilozFadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.portfolio-expand-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.75rem;
+}
+
+/* Core Services 2x2 Grid */
+.services-core-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.service-core-card {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  border-radius: 18px;
+  border: 1px solid var(--hairline);
+  background: linear-gradient(155deg, rgba(12, 18, 34, 0.72), rgba(4, 6, 12, 0.92));
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-core-card:hover {
+  border-color: rgba(77, 166, 255, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), 0 0 28px rgba(30, 107, 255, 0.1);
+}
+
+.service-core-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.service-core-card__diagram {
+  width: 96px;
+  height: 62px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.service-core-card__diagram .service-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.service-core-card__title {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 1.5vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.service-core-card__desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.service-core-card .service-deliverables {
+  margin-bottom: 1.5rem;
+}
+
+.service-core-card .service-deliverables__list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.service-core-card__action {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+/* Unified Packages / Creative Solutions Sub-block */
+.solutions-subblock {
+  margin-top: 4rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.solutions-subblock__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.solutions-subblock__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.solutions-subblock__subtitle {
+  margin: 0;
+  max-width: 440px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.packages-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.package-card--compact {
+  padding: 1.65rem;
+}
+
+.package-card--compact .package-card__audience {
+  margin-bottom: 1.15rem;
+}
+
+.package-card__details {
+  margin-top: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hairline);
+  animation: vatilozFadeSlide 0.3s ease both;
+}
+
+.package-card__footer--split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.package-details-toggle {
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 0.6rem 1.05rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--chrome-silver);
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.package-details-toggle:hover {
+  border-color: var(--electric-blue-bright);
+  color: #ffffff;
+}
+
+/* Compact Lab & Studio Consolidation */
+.lab-compact-title {
+  margin: 0.25rem 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.65rem);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.lab-compact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.lab-grid--expanded {
+  margin-top: 2rem;
+  animation: vatilozFadeSlide 0.35s ease both;
+}
+
+.trust-compact-wrap {
+  margin-top: 3rem;
+}
+
+.agency-compact-wrap {
+  margin-top: 2.5rem;
+}
+
+.faq-expand-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 900px) {
+  .services-core-grid,
+  .packages-compact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .studio-section--compact {
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
+  }
+
+  .service-core-card {
+    padding: 1.4rem;
+  }
+
+  .service-core-card .service-deliverables__list {
+    grid-template-columns: 1fr;
+  }
+
+  .package-card__footer--split {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .package-details-toggle {
+    text-align: center;
+  }
 }

@@ -132,6 +132,12 @@ export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
   { id: '3d-cgi', num: '06', label: { en: '3D / CGI / DIGITAL ART', es: '3D / CGI / ARTE' } },
 ];
 
+export const FEATURED_PROJECT_IDS = [
+  'obsidian-residence',
+  'nexora-ai',
+  'luxury-product-campaign',
+] as const;
+
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'obsidian-residence',

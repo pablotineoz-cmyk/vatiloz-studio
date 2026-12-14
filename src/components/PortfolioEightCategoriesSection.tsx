@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   PORTFOLIO_8_CATEGORIES,
   type Portfolio8Category,
@@ -33,6 +34,15 @@ export function PortfolioEightCategoriesSection() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [activeItemIdx, activeCat, activeItem]);
+
+  useEffect(() => {
+    if (activeItemIdx === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [activeItemIdx]);
 
   const openCategory = (slug: string) => {
     setOpenSlug(slug);
@@ -170,7 +180,7 @@ export function PortfolioEightCategoriesSection() {
                     )}
                   </div>
                   <div className="p8-item-card__body">
-                    <h4 className="p8-item-card__title" title={item.originalFile}>
+                    <h4 className="p8-item-card__title" title={item.title}>
                       {item.title}
                     </h4>
                     <p className="p8-item-card__sub">
@@ -186,111 +196,117 @@ export function PortfolioEightCategoriesSection() {
         )}
       </div>
 
-      {/* Unified Lightbox Modal */}
-      {activeCat && activeItem && activeItemIdx !== null && (
-        <div
-          className="p8-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeItem.title}
-          onClick={() => setActiveItemIdx(null)}
-        >
+      {/* Unified Lightbox Modal — mounted via Portal above navbar and all sections */}
+      {activeCat &&
+        activeItem &&
+        activeItemIdx !== null &&
+        createPortal(
           <div
-            className={`p8-modal ${activeItem.aspect === 'portrait' ? 'p8-modal--narrow' : ''}`}
-            onClick={(e) => e.stopPropagation()}
+            className="p8-modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeItem.title}
+            onClick={() => setActiveItemIdx(null)}
           >
-            <div className="p8-modal__head">
-              <div>
-                <div className="p8-modal__cat">
-                  {activeCat.title[lang]} · {String(activeItem.num).padStart(2, '0')}/{activeCat.items.length}
+            <div
+              className={`p8-modal ${activeItem.aspect === 'portrait' ? 'p8-modal--narrow' : ''}`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="p8-modal__head">
+                <div className="p8-modal__head-info">
+                  <div className="p8-modal__cat">
+                    {activeCat.title[lang]} · {String(activeItem.num).padStart(2, '0')}/{activeCat.items.length}
+                  </div>
+                  <h4 className="p8-modal__title">{activeItem.title}</h4>
                 </div>
-                <h4 className="p8-modal__title">{activeItem.title}</h4>
+                <button
+                  type="button"
+                  className="p8-modal__close"
+                  aria-label="Close"
+                  onClick={() => setActiveItemIdx(null)}
+                >
+                  ×
+                </button>
               </div>
-              <button
-                type="button"
-                className="p8-modal__close"
-                aria-label="Close"
-                onClick={() => setActiveItemIdx(null)}
-              >
-                ×
-              </button>
-            </div>
 
-            <div className="p8-modal__stage">
-              {activeItem.kind === 'video' && (
-                <video
-                  key={activeItem.id}
-                  src={activeItem.mediaUrl}
-                  poster={activeItem.posterUrl}
-                  controls
-                  autoPlay
-                  playsInline
-                  preload="metadata"
-                  className="p8-modal__video"
-                />
-              )}
-              {activeItem.kind === 'image' && (
-                <img src={activeItem.mediaUrl} alt={activeItem.title} className="p8-modal__img" />
-              )}
-              {activeItem.kind === 'carousel' && activeItem.slides && (
-                <img
-                  src={activeItem.slides[slideIdx] ?? activeItem.mediaUrl}
-                  alt={`${activeItem.title} — ${slideIdx + 1}`}
-                  className="p8-modal__img"
-                />
-              )}
-            </div>
+              <div className="p8-modal__stage">
+                {activeItem.kind === 'video' && (
+                  <video
+                    key={activeItem.id}
+                    src={activeItem.mediaUrl}
+                    poster={activeItem.posterUrl}
+                    controls
+                    autoPlay
+                    playsInline
+                    preload="metadata"
+                    className="p8-modal__video"
+                  />
+                )}
+                {activeItem.kind === 'image' && (
+                  <img src={activeItem.mediaUrl} alt={activeItem.title} className="p8-modal__img" />
+                )}
+                {activeItem.kind === 'carousel' && activeItem.slides && (
+                  <img
+                    src={activeItem.slides[slideIdx] ?? activeItem.mediaUrl}
+                    alt={`${activeItem.title} — ${slideIdx + 1}`}
+                    className="p8-modal__img"
+                  />
+                )}
+              </div>
 
-            {activeItem.kind === 'carousel' && activeItem.slides && activeItem.slides.length > 1 && (
-              <div className="p8-carousel-bar">
+              {activeItem.kind === 'carousel' && activeItem.slides && activeItem.slides.length > 1 && (
+                <div className="p8-carousel-bar">
+                  <button
+                    type="button"
+                    className="p8-nav-btn"
+                    onClick={() => setSlideIdx((p) => (p - 1 + activeItem.slides!.length) % activeItem.slides!.length)}
+                  >
+                    {labels.slidePrev}
+                  </button>
+                  <span className="p8-carousel-counter">
+                    {slideIdx + 1} / {activeItem.slides.length}
+                  </span>
+                  <button
+                    type="button"
+                    className="p8-nav-btn"
+                    onClick={() => setSlideIdx((p) => (p + 1) % activeItem.slides!.length)}
+                  >
+                    {labels.slideNext}
+                  </button>
+                </div>
+              )}
+
+              <div className="p8-modal__foot">
                 <button
                   type="button"
                   className="p8-nav-btn"
-                  onClick={() => setSlideIdx((p) => (p - 1 + activeItem.slides!.length) % activeItem.slides!.length)}
+                  onClick={() => {
+                    setActiveItemIdx((activeItemIdx - 1 + activeCat.items.length) % activeCat.items.length);
+                    setSlideIdx(0);
+                  }}
                 >
-                  {labels.slidePrev}
+                  {labels.prev}
                 </button>
-                <span className="p8-carousel-counter">
-                  {slideIdx + 1} / {activeItem.slides.length}
+                <span className="p8-modal__file">
+                  {activeItem.kind === 'carousel' && activeItem.slideCount
+                    ? `${activeItem.slideCount} ${lang === 'es' ? 'diapositivas' : 'slides'}`
+                    : activeItem.res}
                 </span>
                 <button
                   type="button"
                   className="p8-nav-btn"
-                  onClick={() => setSlideIdx((p) => (p + 1) % activeItem.slides!.length)}
+                  onClick={() => {
+                    setActiveItemIdx((activeItemIdx + 1) % activeCat.items.length);
+                    setSlideIdx(0);
+                  }}
                 >
-                  {labels.slideNext}
+                  {labels.next}
                 </button>
               </div>
-            )}
-
-            <div className="p8-modal__foot">
-              <button
-                type="button"
-                className="p8-nav-btn"
-                onClick={() => {
-                  setActiveItemIdx((activeItemIdx - 1 + activeCat.items.length) % activeCat.items.length);
-                  setSlideIdx(0);
-                }}
-              >
-                {labels.prev}
-              </button>
-              <span className="p8-modal__file" title={activeItem.originalFile}>
-                {activeItem.originalFile}
-              </span>
-              <button
-                type="button"
-                className="p8-nav-btn"
-                onClick={() => {
-                  setActiveItemIdx((activeItemIdx + 1) % activeCat.items.length);
-                  setSlideIdx(0);
-                }}
-              >
-                {labels.next}
-              </button>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

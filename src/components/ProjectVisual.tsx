@@ -10,11 +10,12 @@ export function ProjectVisual({ project, className = '' }: ProjectVisualProps) {
     return (
       <video
         src={project.videoUrl}
+        poster={project.imageUrl}
         autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         className={`project-media ${className}`}
       />
     );

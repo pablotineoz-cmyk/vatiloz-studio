@@ -328,7 +328,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       },
     },
     services: {
-      index: '04 / SERVICES',
+      index: '10 / SERVICES',
       title: 'BUILT FOR BRANDS READY TO STAND OUT',
       subtitle:
         'Commercial clarity backed by cinematic direction, AI-native workflows, and modern web engineering.',
@@ -439,7 +439,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       ],
     },
     packages: {
-      index: '05 / SOLUTIONS & PACKAGES',
+      index: '10B / SOLUTIONS & PACKAGES',
       title: 'COMMERCIAL SOLUTIONS BUILT AROUND YOUR GOALS',
       subtitle:
         'Structured creative scopes designed for brands, founders, and agencies ready to launch standout visual campaigns and digital products.',
@@ -543,7 +543,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       ],
     },
     process: {
-      index: '05 / PROCESS',
+      index: '11 / PROCESS',
       title: 'FROM IDEA TO IMPACT.',
       subtitle: 'A clear, structured workflow designed for international brands and creative teams.',
       steps: [
@@ -585,7 +585,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         'WebGL is unavailable on this device. You can still browse all 6 architectural exhibits below.',
     },
     about: {
-      index: '07 / ABOUT VATILOZ',
+      index: '12 / ABOUT VATILOZ',
       titleLine1: 'WE THINK DIFFERENT.',
       titleLine2: 'WE CREATE DIFFERENT.',
       p1: 'VatiloZ Creative Studio is an independent creative studio focused on visual storytelling, AI-powered content, motion design and premium digital experiences.',
@@ -597,7 +597,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       focusValue: 'Remote worldwide — English & Spanish',
     },
     agency: {
-      index: '08 / FOR AGENCIES & TEAMS',
+      index: '12B / FOR AGENCIES & TEAMS',
       title: 'YOUR CREATIVE PARTNER BEHIND THE SCENES.',
       description:
         'VatiloZ works with creative agencies, marketing teams and production studios that need reliable external creative support, video editing, AI-powered content and digital production. We can support your team with flexible creative production while your agency remains the client-facing partner.',
@@ -613,7 +613,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       cta: "LET'S PARTNER",
     },
     trust: {
-      index: '09 / PRINCIPLES',
+      index: '12C / PRINCIPLES',
       title: 'WHAT WE BRING TO EVERY PROJECT.',
       pillars: [
         {
@@ -639,7 +639,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       ],
     },
     faq: {
-      index: '10 / FAQ',
+      index: '13 / FAQ',
       title: 'FREQUENTLY ASKED QUESTIONS',
       subtitle:
         'Clear answers on how we collaborate internationally, manage AI-assisted production, and structure project agreements.',
@@ -703,7 +703,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       ],
     },
     contact: {
-      index: '10 / INITIATE',
+      index: '14 / INITIATE',
       title: 'YOUR NEXT PROJECT STARTS HERE.',
       subtitle:
         "Whether you need a powerful video, a creative campaign or a premium digital experience, let's build something that makes your brand stand out.",
@@ -883,7 +883,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       },
     },
     services: {
-      index: '04 / SERVICIOS',
+      index: '10 / SERVICIOS',
       title: 'DISEÑADO PARA MARCAS QUE QUIEREN DESTACAR',
       subtitle:
         'Claridad comercial respaldada por dirección cinematográfica, flujos nativos con IA e ingeniería web moderna.',
@@ -994,7 +994,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       ],
     },
     packages: {
-      index: '05 / SOLUCIONES Y PAQUETES',
+      index: '10B / SOLUCIONES Y PAQUETES',
       title: 'SOLUCIONES COMERCIALES ADAPTADAS A TUS OBJETIVOS',
       subtitle:
         'Estructuras de producción pensadas para marcas, fundadores y agencias listas para lanzar campañas visuales y productos digitales memorables.',
@@ -1098,7 +1098,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       ],
     },
     process: {
-      index: '05 / PROCESO',
+      index: '11 / PROCESO',
       title: 'DE LA IDEA AL IMPACTO.',
       subtitle: 'Un flujo claro y estructurado para marcas internacionales y equipos creativos.',
       steps: [
@@ -1140,7 +1140,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         'WebGL no está disponible en este dispositivo. Puedes explorar las 6 exhibiciones arquitectónicas desde aquí.',
     },
     about: {
-      index: '07 / SOBRE VATILOZ',
+      index: '12 / SOBRE VATILOZ',
       titleLine1: 'PENSAMOS DIFERENTE.',
       titleLine2: 'CREAMOS DIFERENTE.',
       p1: 'VatiloZ Creative Studio es un estudio creativo independiente especializado en narrativa visual, contenido generado con IA, motion design y experiencias digitales premium.',
@@ -1152,7 +1152,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       focusValue: 'Colaboración remota global — Español e Inglés',
     },
     agency: {
-      index: '08 / AGENCIAS Y EQUIPOS',
+      index: '12B / AGENCIAS Y EQUIPOS',
       title: 'TU SOCIO CREATIVO DETRÁS DE ESCENA.',
       description:
         'VatiloZ colabora con agencias creativas, equipos de marketing y productoras que necesitan soporte externo confiable en edición de video, contenido con IA y producción digital. Apoyamos a tu equipo con producción flexible mientras tu agencia mantiene la relación directa con el cliente.',
@@ -1168,7 +1168,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       cta: 'COLABORAR JUNTOS',
     },
     trust: {
-      index: '09 / PRINCIPIOS',
+      index: '12C / PRINCIPIOS',
       title: 'LO QUE APORTAMOS A CADA PROYECTO.',
       pillars: [
         {
@@ -1194,7 +1194,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       ],
     },
     faq: {
-      index: '10 / PREGUNTAS FRECUENTES',
+      index: '13 / PREGUNTAS FRECUENTES',
       title: 'PREGUNTAS FRECUENTES',
       subtitle:
         'Respuestas claras sobre cómo colaboramos a nivel internacional, nuestro proceso con IA y las condiciones de cada proyecto.',
@@ -1258,7 +1258,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       ],
     },
     contact: {
-      index: '10 / CONTACTO',
+      index: '14 / CONTACTO',
       title: 'TU PRÓXIMO PROYECTO EMPIEZA AQUÍ.',
       subtitle:
         'Ya sea que necesites un video de alto impacto, una campaña creativa o una experiencia digital premium, construyamos algo que haga destacar a tu marca.',

@@ -23,7 +23,7 @@ export function DigitalExperiencesSection() {
   };
 
   const labels = {
-    index: lang === 'es' ? '03C // EXPERIENCIAS DIGITALES' : '03C // DIGITAL EXPERIENCES',
+    index: lang === 'es' ? '05 / EXPERIENCIAS DIGITALES' : '05 / DIGITAL EXPERIENCES',
     title: lang === 'es' ? 'Experiencias Digitales' : 'Digital Experiences',
     subtitle:
       lang === 'es'

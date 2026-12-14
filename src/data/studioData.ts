@@ -1,4 +1,5 @@
 import type { Language } from '../i18n/translations';
+import { PORTFOLIO8_BASE_URL } from './portfolio8Data';
 
 export type PortfolioCategoryId =
   | 'ai-cinema'
@@ -237,7 +238,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     nature: 'conceptual_demo',
     aspect: 'portrait',
     visualTheme: 'vertical',
-    videoUrl: '/portfolio8/ugc-men/ugc-men-01.mp4',
+    imageUrl: `${PORTFOLIO8_BASE_URL}/ugc-men/ugc-men-01.webp`,
+    videoUrl: `${PORTFOLIO8_BASE_URL}/ugc-men/ugc-men-01.mp4`,
     projectTypeForInquiry: 'UGC / Social Ads',
     shortDesc: {
       en: 'Commercial advertising showcase featuring TikTok Shop-style product videos, scroll-stopping hooks, editing breakdowns, and modular creative variations.',
@@ -312,7 +314,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
           es: 'Frame de apertura 9:16 de alto contraste diseñado para claridad inmediata.',
         },
         theme: 'vertical',
-        imageUrl: '/portfolio8/ugc-men/ugc-men-01.webp',
+        imageUrl: `${PORTFOLIO8_BASE_URL}/ugc-men/ugc-men-01.webp`,
       },
       {
         id: 'ugc-cut',
@@ -356,6 +358,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     nature: 'concept',
     aspect: 'square',
     visualTheme: 'web',
+    imageUrl: 'https://pub-9deccd51777f4b00917abf89e9ae68a0.r2.dev/07-sonar-feel-the-future.webp',
     videoUrl: 'https://pub-9deccd51777f4b00917abf89e9ae68a0.r2.dev/07-sonar-feel-the-future.mp4',
     projectTypeForInquiry: 'Web Design',
     shortDesc: {
@@ -421,7 +424,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     nature: 'speculative',
     aspect: 'square',
     visualTheme: 'cinema',
-    videoUrl: '/portfolio8/motivational/motivational-01.mp4',
+    imageUrl: `${PORTFOLIO8_BASE_URL}/motivational/motivational-01.webp`,
+    videoUrl: `${PORTFOLIO8_BASE_URL}/motivational/motivational-01.mp4`,
     projectTypeForInquiry: 'AI Video',
     shortDesc: {
       en: 'Speculative AI-cinema brand film combining synthetic environments, atmospheric sound design, and editorial pacing.',

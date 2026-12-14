@@ -61,7 +61,7 @@ export function PortfolioEightCategoriesSection() {
   const totalSelected = PORTFOLIO_8_CATEGORIES.reduce((acc, c) => acc + c.items.length, 0);
 
   const labels = {
-    index: lang === 'es' ? '03A // COLECCIÓN SELECCIONADA' : '03A // CURATED COLLECTION',
+    index: lang === 'es' ? '06 / COLECCIÓN SELECCIONADA' : '06 / CURATED COLLECTION',
     title: lang === 'es' ? 'Portafolio por Categorías' : 'Portfolio by Category',
     subtitle:
       lang === 'es'

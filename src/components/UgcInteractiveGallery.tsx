@@ -254,8 +254,8 @@ export function ModularAdVariations() {
           <br />
           <span>
             {lang === 'es'
-              ? 'Clips reales de E:\\usghombe reutilizados como demostración de estructura modular (no implica que esta combinación concreta haya sido publicada).'
-              : 'Real clips from E:\\usghombe reused to demonstrate modular structure (does not imply this specific pairing was published).'}
+              ? 'Clips reales de archivo reutilizados como demostración de estructura modular (no implica que esta combinación concreta haya sido publicada).'
+              : 'Real archive clips reused to demonstrate modular structure (does not imply this specific pairing was published).'}
           </span>
         </div>
       </div>

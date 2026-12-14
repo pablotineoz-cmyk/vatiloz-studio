@@ -118,8 +118,8 @@ function UgcLab() {
   const labels = {
     desc:
       lang === 'es'
-        ? 'Commercial UGC productions, TikTok Shop advertising and product-focused video content. Vídeos reales conectados desde E:\\usghombe y E:\\usgmujer (carga diferida por miniatura).'
-        : 'Commercial UGC productions, TikTok Shop advertising and product-focused video content. Real videos connected from E:\\usghombe and E:\\usgmujer (poster-first lazy loading).',
+        ? 'Producciones comerciales UGC, publicidad para TikTok Shop y contenido de vídeo enfocado en producto con carga diferida por miniatura.'
+        : 'Commercial UGC productions, TikTok Shop advertising and product-focused video content with poster-first lazy loading.',
     menTab: 'UGC MEN',
     womenTab: 'UGC WOMEN',
     prev: lang === 'es' ? '← ANT.' : '← PREV',
@@ -192,8 +192,14 @@ function UgcLab() {
             </div>
             <div className="ugc-lab-card__body">
               <h3 className="ugc-lab-card__title">{vid.title}</h3>
-              <p className="ugc-lab-card__file" title={vid.originalFile}>
-                {vid.originalFile}
+              <p className="ugc-lab-card__file">
+                {gender === 'ugc-men'
+                  ? lang === 'es'
+                    ? `UGC Hombre · ${vid.res}`
+                    : `Men’s UGC · ${vid.res}`
+                  : lang === 'es'
+                    ? `UGC Mujer · ${vid.res}`
+                    : `Women’s UGC · ${vid.res}`}
               </p>
             </div>
           </button>
@@ -247,8 +253,14 @@ function UgcLab() {
               >
                 {labels.prev}
               </button>
-              <span className="ugc-modal__file" title={activeItem.originalFile}>
-                {activeItem.originalFile}
+              <span className="ugc-modal__file">
+                {gender === 'ugc-men'
+                  ? lang === 'es'
+                    ? `UGC Hombre · ${activeItem.res}`
+                    : `Men’s UGC · ${activeItem.res}`
+                  : lang === 'es'
+                    ? `UGC Mujer · ${activeItem.res}`
+                    : `Women’s UGC · ${activeItem.res}`}
               </span>
               <button
                 type="button"

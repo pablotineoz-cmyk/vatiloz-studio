@@ -1,12 +1,33 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CREATIVE_DESIGN_GALLERY_ITEMS } from '../data/creativeDesignGalleryData';
+import { useLanguage } from '../i18n/LanguageContext';
 import '../styles/creativeDesignGallery.css';
 
 export function CreativeDesignGallerySection() {
+  const { lang } = useLanguage();
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const total = CREATIVE_DESIGN_GALLERY_ITEMS.length;
   const activeItem = activeIndex !== null ? CREATIVE_DESIGN_GALLERY_ITEMS[activeIndex] ?? null : null;
+
+  const copy = {
+    index: lang === 'es' ? '09 / DISEÑO CREATIVO' : '09 / CREATIVE DESIGN',
+    badge: lang === 'es' ? '15 OBRAS SELECCIONADAS' : '15 SELECTED WORKS',
+    title: lang === 'es' ? 'DISEÑO CREATIVO' : 'CREATIVE DESIGN',
+    subtitle:
+      lang === 'es'
+        ? 'Conceptos visuales. Ideas claras. Creatividad digital.'
+        : 'Visual concepts. Bold ideas. Digital creativity.',
+    description:
+      lang === 'es'
+        ? 'Una selección curada de creatividades publicitarias originales desarrolladas por VatiloZ Creative Studio.'
+        : 'A curated selection of original creative designs developed by VatiloZ Creative Studio.',
+    prev: lang === 'es' ? '← ANT.' : '← PREV',
+    next: lang === 'es' ? 'SIG. →' : 'NEXT →',
+    close: lang === 'es' ? 'Cerrar' : 'Close',
+    openPrefix: lang === 'es' ? 'Abrir' : 'Open',
+    ariaSection: lang === 'es' ? 'Galería de Diseño Creativo' : 'Creative Design Gallery',
+  };
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -34,22 +55,21 @@ export function CreativeDesignGallerySection() {
     <section
       id="creative-design-gallery"
       className="cdg-section"
-      aria-label="Creative Design Gallery"
+      aria-label={copy.ariaSection}
     >
       <div className="cdg-inner">
         <div className="cdg-header">
           <div className="cdg-header-copy">
+            <div className="section-index">{copy.index}</div>
             <div className="cdg-eyebrow-row">
               <span className="cdg-badge">
                 <span className="cdg-badge-dot" aria-hidden="true" />
-                15 SELECTED WORKS
+                {copy.badge}
               </span>
             </div>
-            <h2 className="cdg-title">CREATIVE DESIGN</h2>
-            <p className="cdg-subtitle">Visual concepts. Bold ideas. Digital creativity.</p>
-            <p className="cdg-desc">
-              A curated selection of original creative designs developed by VatiloZ Creative Studio.
-            </p>
+            <h2 className="cdg-title">{copy.title}</h2>
+            <p className="cdg-subtitle">{copy.subtitle}</p>
+            <p className="cdg-desc">{copy.description}</p>
           </div>
         </div>
 
@@ -60,14 +80,14 @@ export function CreativeDesignGallerySection() {
               type="button"
               className="cdg-card"
               onClick={() => setActiveIndex(idx)}
-              aria-label={`Open ${item.title}`}
+              aria-label={`${copy.openPrefix} ${item.title}`}
             >
               <div className="cdg-card__media">
                 <img
                   src={item.imageUrl}
                   alt={item.title}
                   className="cdg-card__img"
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                 />
                 <span className="cdg-card__num">{String(item.num).padStart(2, '0')}</span>
@@ -79,7 +99,7 @@ export function CreativeDesignGallerySection() {
                 <h3 className="cdg-card__title" title={item.title}>
                   {item.title}
                 </h3>
-                <span className="cdg-card__cat">{item.category}</span>
+                <span className="cdg-card__cat">{item.category[lang]}</span>
               </div>
             </button>
           ))}
@@ -100,14 +120,14 @@ export function CreativeDesignGallerySection() {
               <div className="cdg-lightbox__head">
                 <div className="cdg-lightbox__head-info">
                   <div className="cdg-lightbox__kicker">
-                    CREATIVE DESIGN · {String(activeItem.num).padStart(2, '0')} / {total}
+                    {copy.title} · {String(activeItem.num).padStart(2, '0')} / {total}
                   </div>
                   <h4 className="cdg-lightbox__title">{activeItem.title}</h4>
                 </div>
                 <button
                   type="button"
                   className="cdg-lightbox__close"
-                  aria-label="Close"
+                  aria-label={copy.close}
                   onClick={() => setActiveIndex(null)}
                 >
                   ×
@@ -128,17 +148,17 @@ export function CreativeDesignGallerySection() {
                   className="cdg-lightbox__btn"
                   onClick={() => setActiveIndex((activeIndex - 1 + total) % total)}
                 >
-                  ← PREV
+                  {copy.prev}
                 </button>
                 <span className="cdg-lightbox__meta">
-                  {activeItem.category} · {activeItem.res}
+                  {activeItem.category[lang]} · {activeItem.res}
                 </span>
                 <button
                   type="button"
                   className="cdg-lightbox__btn"
                   onClick={() => setActiveIndex((activeIndex + 1) % total)}
                 >
-                  NEXT →
+                  {copy.next}
                 </button>
               </div>
             </div>

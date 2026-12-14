@@ -104,8 +104,14 @@ export function UgcPerformanceLabSection() {
               </div>
               <div className="ugc-lab-card__body">
                 <h3 className="ugc-lab-card__title">{vid.title[lang]}</h3>
-                <p className="ugc-lab-card__file" title={vid.originalFile}>
-                  {vid.originalFile}
+                <p className="ugc-lab-card__file">
+                  {gender === 'men'
+                    ? lang === 'es'
+                      ? `UGC Hombre · ${String(vid.num).padStart(2, '0')}`
+                      : `Men’s UGC · ${String(vid.num).padStart(2, '0')}`
+                    : lang === 'es'
+                      ? `UGC Mujer · ${String(vid.num).padStart(2, '0')}`
+                      : `Women’s UGC · ${String(vid.num).padStart(2, '0')}`}
                 </p>
               </div>
             </button>
@@ -161,8 +167,14 @@ export function UgcPerformanceLabSection() {
               >
                 {labels.prev}
               </button>
-              <span className="ugc-modal__file" title={activeVideo.originalFile}>
-                {activeVideo.originalFile}
+              <span className="ugc-modal__file">
+                {gender === 'men'
+                  ? lang === 'es'
+                    ? `UGC Hombre · ${String(activeVideo.num).padStart(2, '0')}`
+                    : `Men’s UGC · ${String(activeVideo.num).padStart(2, '0')}`
+                  : lang === 'es'
+                    ? `UGC Mujer · ${String(activeVideo.num).padStart(2, '0')}`
+                    : `Women’s UGC · ${String(activeVideo.num).padStart(2, '0')}`}
               </span>
               <button
                 type="button"

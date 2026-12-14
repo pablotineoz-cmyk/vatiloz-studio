@@ -175,12 +175,16 @@ export function MotionAndConceptSection() {
         <div className="mc-inner">
           <div className="section-header">
             <div>
-              <div className="section-index">03B // MOTION &amp; VIDEO PREVIEW</div>
-              <h2 className="section-title">Motion &amp; Video Preview</h2>
+              <div className="section-index">
+                {lang === 'es' ? '07 / PREVISUALIZACIÓN DE MOTION Y VÍDEO' : '07 / MOTION & VIDEO PREVIEW'}
+              </div>
+              <h2 className="section-title">
+                {lang === 'es' ? 'Previsualización de Motion y Vídeo' : 'Motion & Video Preview'}
+              </h2>
               <p className="section-lead">
                 {lang === 'es'
-                  ? 'Selección audiovisual destacada de 8 producciones cinematográficas y de edición en Cloudflare R2 — sin repetir ninguno de los 100 trabajos de 03A.'
-                  : 'Curated audiovisual showcase of 8 standout editing, motion and AI film productions on Cloudflare R2 — zero overlap with the 100 works in 03A.'}
+                  ? 'Selección audiovisual destacada de 8 producciones cinematográficas y de edición en Cloudflare R2 — sin repetir ninguno de los 115 trabajos de la colección por categorías.'
+                  : 'Curated audiovisual showcase of 8 standout editing, motion and AI film productions on Cloudflare R2 — zero overlap with the 115 works in the category archive.'}
               </p>
             </div>
           </div>
@@ -279,7 +283,9 @@ export function MotionAndConceptSection() {
         <div className="mc-inner">
           <div className="section-header">
             <div>
-              <div className="section-index">03D // CONCEPT TO FINAL</div>
+              <div className="section-index">
+                {lang === 'es' ? '08 / DE CONCEPTO A RESULTADO FINAL' : '08 / CONCEPT TO FINAL'}
+              </div>
               <h2 className="section-title">{lang === 'es' ? 'Concepto a Final' : 'Concept to Final'}</h2>
               <p className="section-lead">
                 {lang === 'es'

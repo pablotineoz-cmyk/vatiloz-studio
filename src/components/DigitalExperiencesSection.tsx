@@ -204,6 +204,13 @@ export function DigitalExperiencesSection() {
             {featured.externalUrl && (
               <div className="digital-cta-row">
                 <a
+                  href="#project/ttshop-ai-pro"
+                  className="digital-cta-link"
+                >
+                  <span>{lang === 'es' ? 'VER CASO DE ESTUDIO' : 'READ CASE STUDY'}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a
                   href={featured.externalUrl}
                   target="_blank"
                   rel="noopener noreferrer"

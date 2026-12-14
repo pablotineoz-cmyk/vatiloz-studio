@@ -20,6 +20,7 @@ import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ProjectCaseStudyPage } from './components/ProjectCaseStudyPage';
+import { TTShopCaseStudyPage } from './components/TTShopCaseStudyPage';
 import { PORTFOLIO_PROJECTS } from './data/studioData';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -151,6 +152,24 @@ function StudioExperience() {
   const activeProject = activeProjectId
     ? PORTFOLIO_PROJECTS.find((p) => p.id === activeProjectId) ?? null
     : null;
+
+  if (activeProjectId === 'ttshop-ai-pro') {
+    return (
+      <TTShopCaseStudyPage
+        onBackToDigital={() => {
+          setActiveProjectId(null);
+          if (typeof window !== 'undefined') {
+            window.history.replaceState(null, '', '#digital-experiences');
+            setTimeout(() => {
+              document
+                .getElementById('digital-experiences')
+                ?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            }, 40);
+          }
+        }}
+      />
+    );
+  }
 
   if (activeProject) {
     return (

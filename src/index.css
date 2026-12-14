@@ -83,6 +83,65 @@ body {
   opacity: 1;
 }
 
+@media (max-width: 1024px) {
+  .canvas-stage {
+    opacity: 0.56;
+  }
+
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 88% 72% at 32% 50%,
+      rgba(3, 5, 10, 0.78) 0%,
+      rgba(3, 5, 10, 0.42) 56%,
+      transparent 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 4;
+  }
+}
+
+@media (max-width: 640px) {
+  .canvas-stage {
+    opacity: 0.42;
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 16%,
+      #000 36%,
+      #000 72%,
+      rgba(0, 0, 0, 0.35) 90%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 16%,
+      #000 36%,
+      #000 72%,
+      rgba(0, 0, 0, 0.35) 90%,
+      transparent 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
 /* Navbar */
 .studio-header {
   position: fixed;
@@ -3085,13 +3144,8 @@ body {
 
 @media (max-width: 767px) {
   .hero-content {
-    background: radial-gradient(
-      ellipse 115% 95% at 50% 50%,
-      rgba(3, 4, 7, 0.9) 42%,
-      rgba(3, 4, 7, 0.48) 80%,
-      transparent 100%
-    );
-    padding: 1.25rem 0;
+    background: transparent;
+    padding: 0.75rem 0;
   }
 
   .universe-bottom-rail {

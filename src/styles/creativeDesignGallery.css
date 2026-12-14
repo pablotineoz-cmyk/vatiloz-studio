@@ -378,3 +378,32 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.cdg-actions {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.cdg-expand-btn {
+  padding: 0.72rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(77, 166, 255, 0.45);
+  background: rgba(15, 29, 56, 0.42);
+  color: #e6f2ff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.cdg-expand-btn:hover,
+.cdg-expand-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: #4da6ff;
+  background: rgba(30, 107, 255, 0.28);
+  outline: none;
+}

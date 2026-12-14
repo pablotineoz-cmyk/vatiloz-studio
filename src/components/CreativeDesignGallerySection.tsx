@@ -7,11 +7,13 @@ import '../styles/creativeDesignGallery.css';
 export function CreativeDesignGallerySection() {
   const { lang } = useLanguage();
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [expanded, setExpanded] = useState(false);
   const total = CREATIVE_DESIGN_GALLERY_ITEMS.length;
+  const visibleItems = expanded ? CREATIVE_DESIGN_GALLERY_ITEMS : CREATIVE_DESIGN_GALLERY_ITEMS.slice(0, 6);
   const activeItem = activeIndex !== null ? CREATIVE_DESIGN_GALLERY_ITEMS[activeIndex] ?? null : null;
 
   const copy = {
-    index: lang === 'es' ? '09 / DISEÑO CREATIVO' : '09 / CREATIVE DESIGN',
+    index: lang === 'es' ? '10 / DISEÑO CREATIVO' : '10 / CREATIVE DESIGN',
     badge: lang === 'es' ? '15 OBRAS SELECCIONADAS' : '15 SELECTED WORKS',
     title: lang === 'es' ? 'DISEÑO CREATIVO' : 'CREATIVE DESIGN',
     subtitle:
@@ -20,8 +22,10 @@ export function CreativeDesignGallerySection() {
         : 'Visual concepts. Bold ideas. Digital creativity.',
     description:
       lang === 'es'
-        ? 'Una selección curada de creatividades publicitarias originales desarrolladas por VatiloZ Creative Studio.'
-        : 'A curated selection of original creative designs developed by VatiloZ Creative Studio.',
+        ? 'Selección destacada de creatividades publicitarias originales. Muestra 6 destacadas al inicio; despliega las 15 o explora las 30 completas en la colección por categorías.'
+        : 'Highlighted selection of original creative designs. Starts compact with 6 featured pieces; expand all 15 or explore all 30 in the category archive.',
+    expand: lang === 'es' ? `VER LAS ${total} SELECCIONADAS` : `SHOW ALL ${total} SELECTED`,
+    collapse: lang === 'es' ? 'MOSTRAR MENOS' : 'SHOW LESS',
     prev: lang === 'es' ? '← ANT.' : '← PREV',
     next: lang === 'es' ? 'SIG. →' : 'NEXT →',
     close: lang === 'es' ? 'Cerrar' : 'Close',
@@ -74,7 +78,7 @@ export function CreativeDesignGallerySection() {
         </div>
 
         <div className="cdg-grid">
-          {CREATIVE_DESIGN_GALLERY_ITEMS.map((item, idx) => (
+          {visibleItems.map((item, idx) => (
             <button
               key={item.id}
               type="button"
@@ -103,6 +107,17 @@ export function CreativeDesignGallerySection() {
               </div>
             </button>
           ))}
+        </div>
+
+        <div className="cdg-actions">
+          <button
+            type="button"
+            className="cdg-expand-btn"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((prev) => !prev)}
+          >
+            {expanded ? copy.collapse : copy.expand}
+          </button>
         </div>
       </div>
 

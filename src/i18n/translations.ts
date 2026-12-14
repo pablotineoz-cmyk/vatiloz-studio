@@ -328,7 +328,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       },
     },
     services: {
-      index: '10 / SERVICES',
+      index: '04 / SERVICES',
       title: 'BUILT FOR BRANDS READY TO STAND OUT',
       subtitle:
         'Commercial clarity backed by cinematic direction, AI-native workflows, and modern web engineering.',
@@ -439,7 +439,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       ],
     },
     packages: {
-      index: '10B / SOLUTIONS & PACKAGES',
+      index: '04B / SOLUTIONS & PACKAGES',
       title: 'COMMERCIAL SOLUTIONS BUILT AROUND YOUR GOALS',
       subtitle:
         'Structured creative scopes designed for brands, founders, and agencies ready to launch standout visual campaigns and digital products.',
@@ -883,7 +883,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       },
     },
     services: {
-      index: '10 / SERVICIOS',
+      index: '04 / SERVICIOS',
       title: 'DISEÑADO PARA MARCAS QUE QUIEREN DESTACAR',
       subtitle:
         'Claridad comercial respaldada por dirección cinematográfica, flujos nativos con IA e ingeniería web moderna.',
@@ -994,7 +994,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       ],
     },
     packages: {
-      index: '10B / SOLUCIONES Y PAQUETES',
+      index: '04B / SOLUCIONES Y PAQUETES',
       title: 'SOLUCIONES COMERCIALES ADAPTADAS A TUS OBJETIVOS',
       subtitle:
         'Estructuras de producción pensadas para marcas, fundadores y agencias listas para lanzar campañas visuales y productos digitales memorables.',

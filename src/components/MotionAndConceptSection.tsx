@@ -176,7 +176,7 @@ export function MotionAndConceptSection() {
           <div className="section-header">
             <div>
               <div className="section-index">
-                {lang === 'es' ? '07 / PREVISUALIZACIÓN DE MOTION Y VÍDEO' : '07 / MOTION & VIDEO PREVIEW'}
+                {lang === 'es' ? '08 / PREVISUALIZACIÓN DE MOTION Y VÍDEO' : '08 / MOTION & VIDEO PREVIEW'}
               </div>
               <h2 className="section-title">
                 {lang === 'es' ? 'Previsualización de Motion y Vídeo' : 'Motion & Video Preview'}
@@ -284,7 +284,7 @@ export function MotionAndConceptSection() {
           <div className="section-header">
             <div>
               <div className="section-index">
-                {lang === 'es' ? '08 / DE CONCEPTO A RESULTADO FINAL' : '08 / CONCEPT TO FINAL'}
+                {lang === 'es' ? '09 / DE CONCEPTO A RESULTADO FINAL' : '09 / CONCEPT TO FINAL'}
               </div>
               <h2 className="section-title">{lang === 'es' ? 'Concepto a Final' : 'Concept to Final'}</h2>
               <p className="section-lead">

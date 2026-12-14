@@ -275,25 +275,10 @@ function StudioExperience() {
         {/* 02 // SHOWREEL */}
         <ShowreelSection reducedMotion={prefersReducedMotion} />
 
-        {/* 03 // PORTFOLIO (6 CATEGORIES + CASE STUDY ROUTES) */}
+        {/* 03 // PORTFOLIO (FEATURED WORK + CASE STUDY ROUTES) */}
         <PortfolioSection onOpenProject={openProjectPage} />
 
-        {/* 03B // R2 VIDEO REELS & CUTS (21 VIDEOS + WEBP POSTERS) */}
-        <VideoReelSection />
-
-        {/* 03C // DIGITAL EXPERIENCES & CASE STUDIES */}
-        <DigitalExperiencesSection />
-
-        {/* 03A // UNIFIED 8-CATEGORY REAL PORTFOLIO SHOWCASE */}
-        <PortfolioEightCategoriesSection />
-
-        {/* 03B // MOTION & VIDEO PREVIEW + 03D // CONCEPT TO FINAL */}
-        <MotionAndConceptSection />
-
-        {/* 03E // CREATIVE DESIGN VISUAL GALLERY (15 SELECTED WORKS) */}
-        <CreativeDesignGallerySection />
-
-        {/* 04 // SERVICES & CREATIVE SOLUTIONS */}
+        {/* 04 // SERVICES & CREATIVE SOLUTIONS (moved up for commercial clarity) */}
         <ServicesSection
           onSelectService={navigateToInquiryWithType}
           onSelectPackage={(packageTitle, projectType) =>
@@ -301,7 +286,22 @@ function StudioExperience() {
           }
         />
 
-        {/* 05 // COMMERCIAL PROCESS */}
+        {/* 05 // DIGITAL EXPERIENCES & CASE STUDIES */}
+        <DigitalExperiencesSection />
+
+        {/* 06 // UNIFIED 8-CATEGORY REAL PORTFOLIO SHOWCASE */}
+        <PortfolioEightCategoriesSection />
+
+        {/* 07 // R2 VIDEO REELS & CUTS (21 VIDEOS + WEBP POSTERS) */}
+        <VideoReelSection />
+
+        {/* 08 // MOTION & VIDEO PREVIEW + 09 // CONCEPT TO FINAL */}
+        <MotionAndConceptSection />
+
+        {/* 10 // CREATIVE DESIGN VISUAL GALLERY (COMPACT 6 FEATURED / 15 EXPANDABLE) */}
+        <CreativeDesignGallerySection />
+
+        {/* 11 // COMMERCIAL PROCESS */}
         <ProcessAndLabSection />
 
         {/* 07 // ABOUT + 08 // AGENCY + 09 // TRUST PILLARS */}

@@ -78,19 +78,29 @@
 .p8-cat-card__shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(3, 5, 10, 0.1) 30%, rgba(3, 5, 10, 0.88) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(3, 5, 10, 0.72) 0%,
+    rgba(3, 5, 10, 0.08) 26%,
+    rgba(3, 5, 10, 0.16) 50%,
+    rgba(3, 5, 10, 0.92) 100%
+  );
   pointer-events: none;
 }
 
 .p8-cat-card__meta-top {
   position: absolute;
-  top: 0.8rem;
-  left: 0.8rem;
-  right: 0.8rem;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 0.65rem 0.75rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  background: linear-gradient(180deg, rgba(4, 7, 13, 0.88), rgba(4, 7, 13, 0.56));
+  border-bottom: 1px solid rgba(217, 228, 245, 0.1);
+  backdrop-filter: blur(8px);
 }
 
 .p8-cat-card__num {

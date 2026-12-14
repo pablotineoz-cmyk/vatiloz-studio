@@ -88,7 +88,7 @@ export function VideoReelSection() {
   };
 
   const copy = {
-    index: lang === 'es' ? '04 / PRODUCCIÓN AUDIOVISUAL' : '04 / VIDEO PRODUCTION ARCHIVE',
+    index: lang === 'es' ? '07 / PRODUCCIÓN AUDIOVISUAL' : '07 / VIDEO PRODUCTION ARCHIVE',
     title: lang === 'es' ? 'Reels & Piezas de Vídeo' : 'Video Reels & Cuts',
     subtitle:
       lang === 'es'

@@ -7,6 +7,7 @@ import { MagneticButton } from './components/MagneticButton';
 import { WebGLFallback } from './components/WebGLFallback';
 import { Navbar } from './components/Navbar';
 import { ShowreelSection } from './components/ShowreelSection';
+import { ProfessionalProfileSection } from './components/ProfessionalProfileSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { VideoReelSection } from './components/VideoReelSection';
 import { DigitalExperiencesSection } from './components/DigitalExperiencesSection';
@@ -274,6 +275,12 @@ function StudioExperience() {
 
         {/* 02 // SHOWREEL */}
         <ShowreelSection reducedMotion={prefersReducedMotion} />
+
+        {/* 02B // PROFESSIONAL PROFILE — CREATIVE TECHNOLOGIST (HIRE ME / WORK WITH VATILOZ) */}
+        <ProfessionalProfileSection
+          onHireMe={() => navigateToInquiryWithType('Job Opportunity')}
+          onStartProject={() => navigateToInquiryWithType('Freelance Project')}
+        />
 
         {/* 03 // PORTFOLIO (FEATURED WORK + CASE STUDY ROUTES) */}
         <PortfolioSection onOpenProject={openProjectPage} />

@@ -1540,6 +1540,13 @@ body {
   line-height: 1.05;
   margin: 0.65rem 0 1rem;
   text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 420px) {
+  .contact-title {
+    font-size: clamp(1.32rem, 6.2vw, 1.55rem);
+  }
 }
 
 .contact-subtitle {

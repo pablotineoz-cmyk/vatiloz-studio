@@ -281,6 +281,30 @@ export function ContactSection({ preselectedProjectType, preselectedPackage = ''
                 </div>
               )}
 
+              <div className="contact-track-bar" role="group" aria-label={lang === 'es' ? 'Tipo de contacto' : 'Inquiry category'}>
+                <span className="contact-track-label">
+                  {lang === 'es' ? 'MOTIVO DE CONTACTO // LABORAL O COMERCIAL' : 'INQUIRY TYPE // HIRING OR CLIENT PROJECT'}
+                </span>
+                <div className="contact-track-pills">
+                  {[
+                    { value: 'Job Opportunity', label: lang === 'es' ? 'Oportunidad Laboral' : 'Job Opportunity', hire: true },
+                    { value: 'Freelance Project', label: lang === 'es' ? 'Proyecto Freelance' : 'Freelance Project', hire: false },
+                    { value: 'Agency Collaboration', label: lang === 'es' ? 'Colaboración Agencia' : 'Agency Collaboration', hire: false },
+                    { value: 'Digital Product', label: lang === 'es' ? 'Producto Digital' : 'Digital Product', hire: false },
+                    { value: 'Other Inquiry', label: lang === 'es' ? 'Otra Consulta' : 'Other Inquiry', hire: false },
+                  ].map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      className={`contact-track-pill ${opt.hire ? 'contact-track-pill--hire' : ''} ${form.projectType === opt.value ? 'is-active' : ''}`}
+                      onClick={() => setForm((prev) => ({ ...prev, projectType: opt.value }))}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <div className="form-grid-2">
                 <div className="form-field">
                   <label htmlFor="c-name">{t.contact.form.name}</label>

@@ -1,0 +1,368 @@
+.prof-section {
+  position: relative;
+  z-index: 2;
+  padding: clamp(4.5rem, 7vw, 6.5rem) clamp(1.25rem, 5vw, 4rem);
+  background:
+    radial-gradient(ellipse 60% 45% at 80% 10%, rgba(30, 107, 255, 0.08), transparent 70%),
+    linear-gradient(180deg, #04060b 0%, #070b14 55%, #04060b 100%);
+  border-top: 1px solid rgba(217, 228, 245, 0.08);
+  border-bottom: 1px solid rgba(217, 228, 245, 0.08);
+}
+
+.prof-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.prof-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.78fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: end;
+}
+
+@media (max-width: 1120px) {
+  .prof-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.prof-title {
+  margin: 0.35rem 0 0;
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.65rem, 3.1vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: #f4f7fc;
+  overflow-wrap: break-word;
+}
+
+.prof-subtitle {
+  margin: 0.7rem 0 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(0.68rem, 1vw, 0.78rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8cc5ff;
+}
+
+.prof-desc {
+  margin: 0.9rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: rgba(217, 228, 245, 0.76);
+  max-width: 62ch;
+}
+
+.prof-monogram {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: 18px;
+  border: 1px solid rgba(77, 166, 255, 0.24);
+  background:
+    radial-gradient(ellipse 70% 70% at 20% 20%, rgba(30, 107, 255, 0.14), transparent 70%),
+    rgba(7, 11, 20, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.prof-monogram__code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(147, 197, 253, 0.85);
+}
+
+.prof-monogram__mark {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #f4f7fc;
+}
+
+.prof-monogram__note {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: rgba(217, 228, 245, 0.64);
+}
+
+/* Dual Paths: HIRE ME vs WORK WITH VATILOZ */
+.prof-paths {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+@media (max-width: 860px) {
+  .prof-paths {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.prof-path-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 2.1rem);
+  border-radius: 18px;
+  border: 1px solid rgba(217, 228, 245, 0.14);
+  background: linear-gradient(165deg, rgba(14, 20, 32, 0.92), rgba(5, 8, 15, 0.96));
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.prof-path-card:hover {
+  border-color: rgba(77, 166, 255, 0.45);
+  transform: translateY(-2px);
+}
+
+.prof-path-card--accent {
+  border-color: rgba(77, 166, 255, 0.36);
+  background:
+    radial-gradient(ellipse 65% 65% at 90% 10%, rgba(30, 107, 255, 0.14), transparent 70%),
+    linear-gradient(165deg, rgba(12, 20, 36, 0.95), rgba(5, 8, 15, 0.98));
+}
+
+.prof-path-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4da6ff;
+}
+
+.prof-path-title {
+  margin: 0.5rem 0 0;
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 800;
+  color: #f4f7fc;
+}
+
+.prof-path-text {
+  margin: 0.65rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: rgba(217, 228, 245, 0.72);
+  flex: 1;
+}
+
+.prof-path-actions {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.prof-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1.2rem;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.prof-btn--primary {
+  border: 1px solid rgba(77, 166, 255, 0.75);
+  background: linear-gradient(135deg, rgba(30, 107, 255, 0.92), rgba(14, 72, 196, 0.92));
+  color: #fff;
+}
+
+.prof-btn--primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #2d7aff, #175ce0);
+}
+
+.prof-btn--secondary {
+  border: 1px solid rgba(217, 228, 245, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f4f7fc;
+}
+
+.prof-btn--secondary:hover {
+  transform: translateY(-2px);
+  border-color: #4da6ff;
+  background: rgba(30, 107, 255, 0.18);
+}
+
+.prof-btn--disabled {
+  border: 1px dashed rgba(217, 228, 245, 0.25);
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(217, 228, 245, 0.56);
+  cursor: default;
+}
+
+/* 3 Core Pillars */
+.prof-pillars {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+@media (max-width: 960px) {
+  .prof-pillars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.prof-pillar {
+  padding: 1.4rem 1.45rem;
+  border-radius: 16px;
+  border: 1px solid rgba(217, 228, 245, 0.1);
+  background: rgba(9, 13, 22, 0.85);
+}
+
+.prof-pillar__code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: #4da6ff;
+}
+
+.prof-pillar__title {
+  margin: 0.45rem 0 0;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: #f4f7fc;
+}
+
+.prof-pillar__list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: rgba(217, 228, 245, 0.72);
+}
+
+/* Skills & Toolkit (NO fake progress bars) */
+.prof-toolkit {
+  margin-top: 2rem;
+  padding: 1.4rem 1.5rem;
+  border-radius: 16px;
+  border: 1px solid rgba(217, 228, 245, 0.1);
+  background: rgba(6, 9, 16, 0.9);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 880px) {
+  .prof-toolkit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.prof-toolkit__label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8cc5ff;
+  margin-bottom: 0.6rem;
+}
+
+.prof-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.prof-chip {
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 228, 245, 0.15);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  color: rgba(232, 239, 250, 0.84);
+}
+
+/* CV Slot */
+.prof-cv-bar {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 14px;
+  border: 1px solid rgba(217, 228, 245, 0.12);
+  background: rgba(12, 18, 30, 0.55);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.prof-cv-info strong {
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.94rem;
+  color: #f4f7fc;
+}
+
+.prof-cv-info span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  color: rgba(217, 228, 245, 0.62);
+}
+
+/* Contact dual-track category pills */
+.contact-track-bar {
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.contact-track-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(147, 197, 253, 0.85);
+}
+
+.contact-track-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.contact-track-pill {
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 228, 245, 0.18);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(217, 228, 245, 0.76);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.contact-track-pill:hover,
+.contact-track-pill.is-active {
+  border-color: rgba(77, 166, 255, 0.72);
+  background: rgba(30, 107, 255, 0.24);
+  color: #f4f7fc;
+}
+
+.contact-track-pill--hire.is-active {
+  border-color: rgba(147, 197, 253, 0.9);
+  background: rgba(15, 76, 175, 0.42);
+}

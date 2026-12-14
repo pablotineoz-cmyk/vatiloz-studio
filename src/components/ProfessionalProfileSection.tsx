@@ -6,10 +6,8 @@ interface ProfessionalProfileSectionProps {
   onStartProject: () => void;
 }
 
-/**
- * Set to '/cv/vatiloz-cv.pdf' once the confirmed, up-to-date CV PDF is placed in public/cv/vatiloz-cv.pdf.
- */
-const CV_PDF_URL = '';
+const CV_ES_URL = '/cv/vatiloz-cv-es.pdf';
+const CV_EN_URL = '/cv/vatiloz-cv-en.pdf';
 
 export function ProfessionalProfileSection({
   onHireMe,
@@ -20,19 +18,18 @@ export function ProfessionalProfileSection({
   const copy = {
     en: {
       index: '02B / PROFESSIONAL PROFILE',
+      eyebrowName: 'PABLO JOSÉ TINEO ZAGARAY',
       title: 'CREATIVE TECHNOLOGIST',
       subtitle: 'Audiovisual Editor · AI Content Creator · Digital Experience Designer',
-      desc: 'I combine audiovisual creativity, artificial intelligence and digital technology to turn ideas into visual content, interactive experiences and structured products.',
-      monogramCode: 'HYBRID PROFILE // VATILOZ',
-      monogramMark: 'VIDEO · AI · DIGITAL',
-      monogramNote:
-        'Built for both recruiters seeking hybrid creative-tech talent and brands looking for a dedicated production partner.',
+      desc: 'Professional with a background in Architecture and experience across audiovisual production, digital design and operations management. CEO & Head Editor of VatiloZ, integrating AI into creative workflows with previous leadership experience in training, evaluation and operations at Ven911.',
+      portraitAlt: 'Pablo José Tineo Zagaray — VatiloZ Creative Technologist',
+      portraitBadge: 'CEO & HEAD EDITOR · VATILOZ',
       pathATag: 'PATH A // FOR EMPLOYERS & AGENCIES',
       pathATitle: 'HIRE ME',
       pathADesc:
-        'Looking for a Creative Technologist to join your team, agency or content department? Explore my profile, verified projects and tools in under a minute.',
+        'Looking for a Creative Technologist to join your team, agency or content department? Explore my profile, verified projects and downloadable CV in under a minute.',
       pathACta: 'HIRE ME',
-      pathASec: 'EXPLORE WORK',
+      pathASec: 'VIEW CV (PDF)',
       pathBTag: 'PATH B // FOR BRANDS & FOUNDERS',
       pathBTitle: 'WORK WITH VATILOZ',
       pathBDesc:
@@ -47,7 +44,7 @@ export function ProfessionalProfileSection({
             'Video editing & visual storytelling',
             'YouTube, Instagram & TikTok formats',
             'UGC & commercial ad creatives',
-            'Motion graphics & social carousels',
+            'Motion graphics & brand design',
           ],
         },
         {
@@ -66,47 +63,69 @@ export function ProfessionalProfileSection({
           items: [
             'Landing pages & responsive websites',
             'Interactive web experiences (WebGL)',
-            'Interface structure & app prototypes',
+            'Architectural 3D & spatial visualization',
             'Collaborative digital product design',
           ],
         },
       ],
       toolkit: [
         {
-          label: 'AUDIOVISUAL',
-          chips: ['CapCut', 'DaVinci Resolve', 'Commercial Editing', 'Motion Graphics'],
+          label: 'AUDIOVISUAL & CREATIVE PRODUCTION',
+          chips: [
+            'After Effects',
+            'Filmora',
+            'CapCut',
+            'DaVinci Resolve',
+            'Photoshop',
+            'Illustrator',
+            'CorelDRAW',
+            'Canva',
+          ],
         },
         {
-          label: 'AI CREATION',
-          chips: ['Flow', 'Generative Video & Image', 'Avatar Workflows', 'AI Prompt Systems'],
+          label: 'AI CONTENT & CREATIVE AUTOMATION',
+          chips: [
+            'Flow',
+            'AI Video & Image Tools',
+            'Avatar Workflows',
+            'Commercial Ad Systems',
+          ],
         },
         {
-          label: 'DIGITAL DESIGN & DEV',
-          chips: ['React', 'TypeScript', 'Vite', 'Three.js', 'GSAP', 'Cloudflare Pages & R2'],
+          label: 'DIGITAL EXPERIENCES & 3D',
+          chips: [
+            'React',
+            'TypeScript',
+            'Vite',
+            'Three.js',
+            'GSAP',
+            'AutoCAD',
+            'Revit',
+            'SketchUp Pro',
+            'Maya 3D',
+          ],
         },
       ],
       cvTitle: 'DOWNLOAD MY CV',
-      cvReady: 'Updated CV PDF ready to view or download.',
-      cvPending:
-        'CV PDF slot ready — pending upload of the confirmed, up-to-date resume (no placeholder personal data published).',
-      cvDownload: 'DOWNLOAD CV (PDF)',
-      cvPendingBtn: 'CV PDF PENDING UPLOAD',
+      cvReady:
+        'Updated professional resumes adapted to the Creative Technologist profile (Spanish & English PDF).',
+      cvDownloadEs: 'CV ESPAÑOL (PDF)',
+      cvDownloadEn: 'CV ENGLISH (PDF)',
     },
     es: {
       index: '02B / PERFIL PROFESIONAL',
+      eyebrowName: 'PABLO JOSÉ TINEO ZAGARAY',
       title: 'CREATIVE TECHNOLOGIST',
       subtitle: 'Editor Audiovisual · Creador IA · Diseñador de Experiencias Digitales',
-      desc: 'Combino creatividad audiovisual, inteligencia artificial y tecnología digital para transformar ideas en contenido, experiencias y productos visuales.',
-      monogramCode: 'PERFIL HÍBRIDO // VATILOZ',
-      monogramMark: 'VÍDEO · IA · DIGITAL',
-      monogramNote:
-        'Pensado tanto para reclutadores que buscan talento híbrido creativo-tecnológico como para marcas que necesitan un socio de producción.',
+      desc: 'Profesional con formación en Arquitectura y trayectoria en producción audiovisual, diseño digital y gestión de operaciones. CEO y jefe de edición de VatiloZ, integrando inteligencia artificial en procesos creativos, con experiencia previa en liderazgo, formación y seguimiento operativo en Ven911.',
+      portraitAlt: 'Pablo José Tineo Zagaray — VatiloZ Creative Technologist',
+      portraitBadge: 'CEO Y JEFE DE EDICIÓN · VATILOZ',
       pathATag: 'RECORRIDO A // EMPRESAS Y AGENCIAS',
       pathATitle: 'HIRE ME',
       pathADesc:
-        '¿Buscas un Creative Technologist para tu equipo, agencia o departamento de contenido? Revisa mi perfil, proyectos reales y herramientas en menos de un minuto.',
+        '¿Buscas un Creative Technologist para tu equipo, agencia o departamento de contenido? Revisa mi perfil, proyectos reales y descarga mi CV en menos de un minuto.',
       pathACta: 'CONTRATARME',
-      pathASec: 'VER PROYECTOS',
+      pathASec: 'VER CV (PDF)',
       pathBTag: 'RECORRIDO B // MARCAS Y EMPRENDEDORES',
       pathBTitle: 'WORK WITH VATILOZ',
       pathBDesc:
@@ -121,7 +140,7 @@ export function ProfessionalProfileSection({
             'Edición de vídeo y narrativa visual',
             'Formatos para YouTube, Instagram y TikTok',
             'Vídeos UGC y anuncios comerciales',
-            'Motion graphics y carruseles',
+            'Motion graphics y diseño gráfico',
           ],
         },
         {
@@ -140,53 +159,91 @@ export function ProfessionalProfileSection({
           items: [
             'Landing pages y sitios web responsive',
             'Experiencias web interactivas (WebGL)',
-            'Estructura de interfaces y prototipos',
+            'Visualización 3D y arquitectura',
             'Diseño colaborativo de productos digitales',
           ],
         },
       ],
       toolkit: [
         {
-          label: 'AUDIOVISUAL',
-          chips: ['CapCut', 'DaVinci Resolve', 'Edición Comercial', 'Motion Graphics'],
+          label: 'PRODUCCIÓN AUDIOVISUAL Y CREATIVA',
+          chips: [
+            'After Effects',
+            'Filmora',
+            'CapCut',
+            'DaVinci Resolve',
+            'Photoshop',
+            'Illustrator',
+            'CorelDRAW',
+            'Canva',
+          ],
         },
         {
-          label: 'CREACIÓN CON IA',
-          chips: ['Flow', 'Vídeo e Imagen Generativa', 'Flujos de Avatares', 'Sistemas con IA'],
+          label: 'CONTENIDO IA Y AUTOMATIZACIÓN',
+          chips: [
+            'Flow',
+            'Herramientas IA de Vídeo e Imagen',
+            'Flujos de Avatares',
+            'Sistemas Publicitarios',
+          ],
         },
         {
-          label: 'DISEÑO Y DESARROLLO DIGITAL',
-          chips: ['React', 'TypeScript', 'Vite', 'Three.js', 'GSAP', 'Cloudflare Pages & R2'],
+          label: 'EXPERIENCIAS DIGITALES Y 3D',
+          chips: [
+            'React',
+            'TypeScript',
+            'Vite',
+            'Three.js',
+            'GSAP',
+            'AutoCAD',
+            'Revit',
+            'SketchUp Pro',
+            'Maya 3D',
+          ],
         },
       ],
       cvTitle: 'DOWNLOAD MY CV',
-      cvReady: 'Currículum en PDF actualizado listo para ver o descargar.',
-      cvPending:
-        'Espacio para CV PDF listo — pendiente de subir la versión actualizada y confirmada (sin datos personales inventados).',
-      cvDownload: 'DESCARGAR CV (PDF)',
-      cvPendingBtn: 'CV PDF PENDIENTE',
+      cvReady:
+        'Currículum profesional actualizado y adaptado al perfil Creative Technologist (PDF en español e inglés).',
+      cvDownloadEs: 'CV ESPAÑOL (PDF)',
+      cvDownloadEn: 'CV ENGLISH (PDF)',
     },
   }[lang];
+
+  const primaryCvHref = lang === 'es' ? CV_ES_URL : CV_EN_URL;
 
   return (
     <section
       id="profile"
       className="prof-section"
-      aria-label={copy.title}
+      aria-label={`${copy.eyebrowName} — ${copy.title}`}
     >
       <div className="prof-inner">
-        <div className="prof-head">
-          <div>
+        <div className="prof-head prof-head--portrait">
+          <div className="prof-head-copy">
             <div className="section-index">{copy.index}</div>
+            <div className="prof-name">{copy.eyebrowName}</div>
             <h2 className="prof-title">{copy.title}</h2>
             <p className="prof-subtitle">{copy.subtitle}</p>
             <p className="prof-desc">{copy.desc}</p>
           </div>
-          <div className="prof-monogram" aria-hidden="true">
-            <span className="prof-monogram__code">{copy.monogramCode}</span>
-            <div className="prof-monogram__mark">{copy.monogramMark}</div>
-            <p className="prof-monogram__note">{copy.monogramNote}</p>
-          </div>
+
+          <figure className="prof-portrait-card">
+            <div className="prof-portrait-frame">
+              <img
+                src="/profile/pablo-vatiloz-portrait.webp"
+                alt={copy.portraitAlt}
+                className="prof-portrait-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="prof-portrait-vignette" aria-hidden="true" />
+            </div>
+            <figcaption className="prof-portrait-caption">
+              <span className="prof-portrait-dot" aria-hidden="true" />
+              <span>{copy.portraitBadge}</span>
+            </figcaption>
+          </figure>
         </div>
 
         {/* Two Clearly Differentiated Paths */}
@@ -203,7 +260,12 @@ export function ProfessionalProfileSection({
               >
                 {copy.pathACta} →
               </button>
-              <a href="#work" className="prof-btn prof-btn--secondary">
+              <a
+                href={primaryCvHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="prof-btn prof-btn--secondary"
+              >
                 {copy.pathASec}
               </a>
             </div>
@@ -259,27 +321,32 @@ export function ProfessionalProfileSection({
           ))}
         </div>
 
-        {/* Download CV Module */}
+        {/* Download CV Module (Spanish & English PDFs) */}
         <div className="prof-cv-bar">
           <div className="prof-cv-info">
             <strong>{copy.cvTitle}</strong>
-            <span>{CV_PDF_URL ? copy.cvReady : copy.cvPending}</span>
+            <span>{copy.cvReady}</span>
           </div>
-          {CV_PDF_URL ? (
+          <div className="prof-cv-actions">
             <a
-              href={CV_PDF_URL}
-              download="VatiloZ-Creative-Technologist-CV.pdf"
+              href={CV_ES_URL}
+              download="Pablo-Tineo-VatiloZ-CV-ES.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="prof-btn prof-btn--primary"
             >
-              {copy.cvDownload} ↓
+              {copy.cvDownloadEs} ↓
             </a>
-          ) : (
-            <span className="prof-btn prof-btn--disabled" aria-disabled="true">
-              {copy.cvPendingBtn}
-            </span>
-          )}
+            <a
+              href={CV_EN_URL}
+              download="Pablo-Tineo-VatiloZ-CV-EN.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="prof-btn prof-btn--secondary"
+            >
+              {copy.cvDownloadEn} ↓
+            </a>
+          </div>
         </div>
       </div>
     </section>

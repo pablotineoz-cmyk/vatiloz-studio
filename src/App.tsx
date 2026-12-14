@@ -12,6 +12,7 @@ import { VideoReelSection } from './components/VideoReelSection';
 import { DigitalExperiencesSection } from './components/DigitalExperiencesSection';
 import { PortfolioEightCategoriesSection } from './components/PortfolioEightCategoriesSection';
 import { MotionAndConceptSection } from './components/MotionAndConceptSection';
+import { CreativeDesignGallerySection } from './components/CreativeDesignGallerySection';
 import { ServicesSection } from './components/ServicesSection';
 import { ProcessAndLabSection } from './components/ProcessAndLabSection';
 import { AboutAgencyTrustSection } from './components/AboutAgencyTrustSection';
@@ -269,6 +270,9 @@ function StudioExperience() {
 
         {/* 03B // MOTION & VIDEO PREVIEW + 03D // CONCEPT TO FINAL */}
         <MotionAndConceptSection />
+
+        {/* 03E // CREATIVE DESIGN VISUAL GALLERY (15 SELECTED WORKS) */}
+        <CreativeDesignGallerySection />
 
         {/* 04 // SERVICES & CREATIVE SOLUTIONS */}
         <ServicesSection

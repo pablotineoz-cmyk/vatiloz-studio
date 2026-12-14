@@ -1329,7 +1329,7 @@ body {
 
 .about-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.6vw, 3.3rem);
+  font-size: clamp(1.65rem, 3.6vw, 3.3rem);
   font-weight: 800;
   line-height: 1.04;
   margin: 0.85rem 0 0;

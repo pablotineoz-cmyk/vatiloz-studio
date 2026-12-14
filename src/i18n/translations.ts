@@ -9,8 +9,6 @@ export interface TranslationDictionary {
     home: string;
     work: string;
     services: string;
-    lab: string;
-    universe: string;
     about: string;
     contact: string;
     startProject: string;
@@ -122,24 +120,7 @@ export interface TranslationDictionary {
       title: string;
       description: string;
     }>;
-  };
-  lab: {
-    index: string;
-    title: string;
-    subtitle: string;
-    badge: string;
-    enterUniverse: string;
-    enterUniverseDesc: string;
-    items: Array<{
-      id: string;
-      code: string;
-      title: string;
-      discipline: string;
-      description: string;
-      stack: string;
-    }>;
-  };
-  universe: {
+  };  universe: {
     title: string;
     subtitle: string;
     returnToStudio: string;
@@ -246,7 +227,6 @@ export interface TranslationDictionary {
       services: string;
       solutions: string;
       portfolio: string;
-      universe: string;
       faq: string;
       contact: string;
     };
@@ -275,8 +255,6 @@ export const translations: Record<Language, TranslationDictionary> = {
       home: 'HOME',
       work: 'WORK',
       services: 'SERVICES',
-      lab: 'DIGITAL LAB',
-      universe: 'UNIVERSE 3D',
       about: 'STUDIO',
       contact: 'CONTACT',
       startProject: 'START A PROJECT',
@@ -591,56 +569,7 @@ export const translations: Record<Language, TranslationDictionary> = {
             'We provide polished final assets, ready for publication, presentation or deployment.',
         },
       ],
-    },
-    lab: {
-      index: '06 / DIGITAL LAB',
-      title: 'EXPERIMENTAL R&D',
-      subtitle:
-        'Separate from our commercial deliverables, the Digital Lab is where we test real-time WebGL shaders, AI visual pipelines, and sculptural 3D forms.',
-      badge: 'CREATIVE EXPERIMENT',
-      enterUniverse: 'ENTER DIGITAL UNIVERSE →',
-      enterUniverseDesc:
-        'Explore our monumental 3D architectural museum showcasing every VatiloZ discipline in spatial WebGL.',
-      items: [
-        {
-          id: 'lab-01',
-          code: 'EXP // 01',
-          title: 'LIQUID CHROME ENGINE',
-          discipline: 'WebGL2 & Custom GLSL',
-          description:
-            'Real-time procedural metallic displacement with studio PMREM reflections and electric-blue Fresnel edge scattering.',
-          stack: 'Three.js · React Three Fiber · GLSL',
-        },
-        {
-          id: 'lab-02',
-          code: 'EXP // 02',
-          title: 'SYNTHETIC CINEMA PIPELINE',
-          discipline: 'AI Visual Direction',
-          description:
-            'Consistent character, lighting, and camera-motion workflows combining generative video models with editorial finishing.',
-          stack: 'Generative Video · Color Grading · Sound Design',
-        },
-        {
-          id: 'lab-03',
-          code: 'EXP // 03',
-          title: 'KINETIC TYPOGRAPHY SYSTEMS',
-          discipline: 'Procedural Motion',
-          description:
-            'Scroll-choreographed editorial type systems and audio-reactive shaders engineered for 60fps browser playback.',
-          stack: 'GSAP · ScrollTrigger · Canvas 2D',
-        },
-        {
-          id: 'lab-04',
-          code: 'EXP // 04',
-          title: 'SPATIAL PRODUCT STAGE',
-          discipline: '3D / CGI Concept',
-          description:
-            'Interactive dark-studio lighting rigs for futuristic hardware, wearables, and digital product launches.',
-          stack: 'PBR Materials · HDRI Studio · Post-Processing',
-        },
-      ],
-    },
-    universe: {
+    },    universe: {
       title: 'VATILOZ DIGITAL UNIVERSE',
       subtitle: 'MONUMENTAL 3D ARCHITECTURAL PORTFOLIO',
       returnToStudio: '← RETURN TO STUDIO',
@@ -844,7 +773,6 @@ export const translations: Record<Language, TranslationDictionary> = {
         services: 'Services',
         solutions: 'Solutions',
         portfolio: 'Portfolio',
-        universe: 'Digital Universe',
         faq: 'FAQ',
         contact: 'Contact',
       },
@@ -882,8 +810,6 @@ export const translations: Record<Language, TranslationDictionary> = {
       home: 'INICIO',
       work: 'PORTAFOLIO',
       services: 'SERVICIOS',
-      lab: 'DIGITAL LAB',
-      universe: 'UNIVERSO 3D',
       about: 'ESTUDIO',
       contact: 'CONTACTO',
       startProject: 'INICIAR PROYECTO',
@@ -1198,56 +1124,7 @@ export const translations: Record<Language, TranslationDictionary> = {
             'Entregamos piezas finales pulidas, listas para publicar, presentar o desplegar.',
         },
       ],
-    },
-    lab: {
-      index: '06 / DIGITAL LAB',
-      title: 'I+D EXPERIMENTAL',
-      subtitle:
-        'Separado de los entregables comerciales, el Digital Lab es nuestro espacio para explorar shaders WebGL en tiempo real, pipelines visuales con IA y escultura 3D.',
-      badge: 'EXPERIMENTO CREATIVO',
-      enterUniverse: 'ENTRAR AL UNIVERSO DIGITAL →',
-      enterUniverseDesc:
-        'Explora nuestro museo arquitectónico 3D monumental con cada disciplina de VatiloZ en WebGL espacial.',
-      items: [
-        {
-          id: 'lab-01',
-          code: 'EXP // 01',
-          title: 'MOTOR DE CROMO LÍQUIDO',
-          discipline: 'WebGL2 y GLSL a medida',
-          description:
-            'Desplazamiento metálico procedural en tiempo real con reflejos PMREM de estudio y borde Fresnel en azul eléctrico.',
-          stack: 'Three.js · React Three Fiber · GLSL',
-        },
-        {
-          id: 'lab-02',
-          code: 'EXP // 02',
-          title: 'PIPELINE DE CINE SINTÉTICO',
-          discipline: 'Dirección Visual con IA',
-          description:
-            'Flujos de consistencia de personajes, iluminación y movimiento de cámara combinando video generativo con acabado editorial.',
-          stack: 'Video Generativo · Color Grading · Diseño Sonoro',
-        },
-        {
-          id: 'lab-03',
-          code: 'EXP // 03',
-          title: 'SISTEMAS DE TIPOGRAFÍA CINÉTICA',
-          discipline: 'Motion Procedural',
-          description:
-            'Sistemas tipográficos coreografiados con el scroll y shaders reactivos optimizados a 60fps en navegador.',
-          stack: 'GSAP · ScrollTrigger · Canvas 2D',
-        },
-        {
-          id: 'lab-04',
-          code: 'EXP // 04',
-          title: 'ESCENARIO ESPACIAL DE PRODUCTO',
-          discipline: 'Concepto 3D / CGI',
-          description:
-            'Esquemas interactivos de iluminación oscura para lanzamientos de hardware futurista y productos digitales.',
-          stack: 'Materiales PBR · HDRI Estudio · Post-Procesado',
-        },
-      ],
-    },
-    universe: {
+    },    universe: {
       title: 'VATILOZ DIGITAL UNIVERSE',
       subtitle: 'PORTAFOLIO ARQUITECTÓNICO 3D MONUMENTAL',
       returnToStudio: '← VOLVER AL ESTUDIO',
@@ -1451,7 +1328,6 @@ export const translations: Record<Language, TranslationDictionary> = {
         services: 'Servicios',
         solutions: 'Soluciones',
         portfolio: 'Portafolio',
-        universe: 'Digital Universe',
         faq: 'Preguntas frecuentes',
         contact: 'Contacto',
       },

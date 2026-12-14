@@ -83,7 +83,7 @@ export function ProjectVisual({ project, className = '' }: ProjectVisualProps) {
 
         {project.visualTheme === 'chrome' && (
           <>
-            {/* Luxury Product Campaign / Kinetic Chrome — Specular metallic ribbon + rim */}
+            {/* Luxury Product Campaign — Specular metallic ribbon + rim */}
             <path
               d="M80,250 C175,65 280,295 360,115 C425,-10 500,265 565,135"
               fill="none"
@@ -98,7 +98,7 @@ export function ProjectVisual({ project, className = '' }: ProjectVisualProps) {
 
         {project.visualTheme === 'motion' && (
           <>
-            {/* Neon Pulse / Neural Monolith — Harmonic kinetic wave visualizer */}
+            {/* Neural Monolith — Harmonic kinetic wave visualizer */}
             <path d="M50,210 Q180,60 320,180 T590,140" fill="none" stroke={`url(#grad-${project.id}-${project.visualTheme})`} strokeWidth="5" />
             <path d="M50,235 Q195,90 335,205 T590,165" fill="none" stroke="rgba(77,166,255,0.45)" strokeWidth="2" />
             <path d="M50,185 Q165,35 305,155 T590,115" fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" />

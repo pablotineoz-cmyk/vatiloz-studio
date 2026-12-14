@@ -8,13 +8,16 @@ import { WebGLFallback } from './components/WebGLFallback';
 import { Navbar } from './components/Navbar';
 import { ShowreelSection } from './components/ShowreelSection';
 import { PortfolioSection } from './components/PortfolioSection';
+import { VideoReelSection } from './components/VideoReelSection';
+import { DigitalExperiencesSection } from './components/DigitalExperiencesSection';
+import { PortfolioEightCategoriesSection } from './components/PortfolioEightCategoriesSection';
+import { MotionAndConceptSection } from './components/MotionAndConceptSection';
 import { ServicesSection } from './components/ServicesSection';
 import { ProcessAndLabSection } from './components/ProcessAndLabSection';
 import { AboutAgencyTrustSection } from './components/AboutAgencyTrustSection';
 import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { DigitalUniverseView } from './components/DigitalUniverseView';
 import { ProjectCaseStudyPage } from './components/ProjectCaseStudyPage';
 import { PORTFOLIO_PROJECTS } from './data/studioData';
 
@@ -30,9 +33,6 @@ function StudioExperience() {
   const [sceneReady, setSceneReady] = useState(true);
   const [preselectedProjectType, setPreselectedProjectType] = useState('');
   const [preselectedPackage, setPreselectedPackage] = useState('');
-  const [universeOpen, setUniverseOpen] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.location.hash === '#universe' : false
-  );
   const [activeProjectId, setActiveProjectId] = useState<string | null>(() => {
     if (typeof window === 'undefined') return null;
     return window.location.hash.startsWith('#project/')
@@ -41,23 +41,7 @@ function StudioExperience() {
   });
   const canvasStageRef = useRef<HTMLDivElement>(null);
 
-  const openUniverse = () => {
-    setActiveProjectId(null);
-    setUniverseOpen(true);
-    if (typeof window !== 'undefined') {
-      window.history.replaceState(null, '', '#universe');
-    }
-  };
-
-  const closeUniverse = () => {
-    setUniverseOpen(false);
-    if (typeof window !== 'undefined' && window.location.hash === '#universe') {
-      window.history.replaceState(null, '', '#hero');
-    }
-  };
-
   const openProjectPage = (projectId: string) => {
-    setUniverseOpen(false);
     setActiveProjectId(projectId);
     if (typeof window !== 'undefined') {
       window.history.pushState(null, '', `#project/${projectId}`);
@@ -77,7 +61,6 @@ function StudioExperience() {
   useEffect(() => {
     const onHashChange = () => {
       const h = window.location.hash;
-      setUniverseOpen(h === '#universe');
       setActiveProjectId(h.startsWith('#project/') ? h.replace('#project/', '') : null);
     };
     window.addEventListener('hashchange', onHashChange);
@@ -185,19 +168,6 @@ function StudioExperience() {
     );
   }
 
-  if (universeOpen) {
-    return (
-      <DigitalUniverseView
-        onExit={closeUniverse}
-        onOpenProject={openProjectPage}
-        onCommissionDiscipline={(projectType) => {
-          setUniverseOpen(false);
-          setTimeout(() => navigateToInquiryWithType(projectType), 60);
-        }}
-      />
-    );
-  }
-
   return (
     <div ref={mainRef} className="studio-root">
       <div className="studio-backdrop" aria-hidden="true" />
@@ -286,7 +256,19 @@ function StudioExperience() {
         <ShowreelSection reducedMotion={prefersReducedMotion} />
 
         {/* 03 // PORTFOLIO (6 CATEGORIES + CASE STUDY ROUTES) */}
-        <PortfolioSection onOpenProject={openProjectPage} onEnterUniverse={openUniverse} />
+        <PortfolioSection onOpenProject={openProjectPage} />
+
+        {/* 03B // R2 VIDEO REELS & CUTS (21 VIDEOS + WEBP POSTERS) */}
+        <VideoReelSection />
+
+        {/* 03C // DIGITAL EXPERIENCES & CASE STUDIES */}
+        <DigitalExperiencesSection />
+
+        {/* 03A // UNIFIED 8-CATEGORY REAL PORTFOLIO SHOWCASE */}
+        <PortfolioEightCategoriesSection />
+
+        {/* 03B // MOTION & VIDEO PREVIEW + 03D // CONCEPT TO FINAL */}
+        <MotionAndConceptSection />
 
         {/* 04 // SERVICES & CREATIVE SOLUTIONS */}
         <ServicesSection
@@ -296,8 +278,8 @@ function StudioExperience() {
           }
         />
 
-        {/* 06 // PROCESS + 07 // DIGITAL LAB */}
-        <ProcessAndLabSection onEnterUniverse={openUniverse} />
+        {/* 05 // COMMERCIAL PROCESS */}
+        <ProcessAndLabSection />
 
         {/* 07 // ABOUT + 08 // AGENCY + 09 // TRUST PILLARS */}
         <AboutAgencyTrustSection
@@ -314,7 +296,7 @@ function StudioExperience() {
         />
 
         {/* FOOTER */}
-        <Footer onEnterUniverse={openUniverse} />
+        <Footer />
       </main>
     </div>
   );

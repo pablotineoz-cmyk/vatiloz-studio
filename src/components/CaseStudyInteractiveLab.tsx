@@ -1,230 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { PORTFOLIO_8_CATEGORIES, type Portfolio8Item } from '../data/portfolio8Data';
 import { useLanguage } from '../i18n/LanguageContext';
+import '../styles/ugcLab.css';
 
 interface CaseStudyInteractiveLabProps {
   projectId: string;
-}
-
-/* 1. OBSIDIAN RESIDENCE — Interactive Architectural Material & Lighting Explorer */
-function ObsidianResidenceLab() {
-  const { lang } = useLanguage();
-  const [scene, setScene] = useState<'exterior' | 'atrium' | 'pool'>('exterior');
-  const [materialIdx, setMaterialIdx] = useState(0);
-
-  const materials = [
-    {
-      name: { en: 'Honed Basalt', es: 'Basalto Mate' },
-      spec: 'Roughness 0.72 · Volcanic Matte',
-      swatch: '#1c212b',
-      accent: '#4da6ff',
-    },
-    {
-      name: { en: 'Smoked Obsidian Glass', es: 'Cristal Obsidiana' },
-      spec: 'IOR 1.54 · Specular Tint',
-      swatch: '#0d192e',
-      accent: '#7cb8ff',
-    },
-    {
-      name: { en: 'Brushed Titanium', es: 'Titanio Cepillado' },
-      spec: 'Metalness 0.92 · Anisotropic',
-      swatch: '#46546b',
-      accent: '#d9e4f5',
-    },
-    {
-      name: { en: 'Recessed Electric Rim', es: 'Luz Perimetral Azul' },
-      spec: '2800K / #1E6BFF Accent',
-      swatch: '#1e6bff',
-      accent: '#8fc4ff',
-    },
-  ];
-
-  const activeMat = materials[materialIdx];
-
-  return (
-    <div className="lab-module">
-      <div className="lab-module__head">
-        <div>
-          <div className="section-index">
-            {lang === 'es' ? 'EXPLORADOR ARQUITECTÓNICO INTERACTIVO' : 'INTERACTIVE ARCHITECTURAL EXPLORER'}
-          </div>
-          <p className="lab-module__sub">
-            {lang === 'es'
-              ? 'Cambia la escena espacial y los materiales PBR para inspeccionar la dirección de arte.'
-              : 'Switch spatial scenes and PBR materials to inspect the architectural art direction.'}
-          </p>
-        </div>
-        <div className="lab-pill-group">
-          {(['exterior', 'atrium', 'pool'] as const).map((s) => (
-            <button
-              key={s}
-              type="button"
-              className={`filter-pill ${scene === s ? 'is-active' : ''}`}
-              onClick={() => setScene(s)}
-            >
-              {s === 'exterior'
-                ? lang === 'es' ? 'EXTERIOR' : 'EXTERIOR'
-                : s === 'atrium'
-                ? lang === 'es' ? 'ATRIO INTERIOR' : 'INTERIOR ATRIUM'
-                : lang === 'es' ? 'ESPEJO DE AGUA' : 'REFLECTING POOL'}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="obsidian-stage" style={{ borderColor: activeMat.accent }}>
-        <div
-          className="obsidian-stage__render"
-          style={{
-            background:
-              scene === 'exterior'
-                ? `radial-gradient(circle at 60% 35%, ${activeMat.accent}26, ${activeMat.swatch} 48%, #030407 88%)`
-                : scene === 'atrium'
-                ? `linear-gradient(160deg, ${activeMat.swatch} 0%, #050811 55%, ${activeMat.accent}22 100%)`
-                : `radial-gradient(ellipse at 50% 75%, ${activeMat.accent}35, #040710 68%)`,
-          }}
-        >
-          <div className="obsidian-arch-frame">
-            <div className="obsidian-cantilever" style={{ background: activeMat.swatch, borderColor: activeMat.accent }} />
-            <div className="obsidian-core" style={{ boxShadow: `0 0 40px ${activeMat.accent}44` }} />
-          </div>
-          <div className="obsidian-hud-readout">
-            <span>SCENE // {scene.toUpperCase()}</span>
-            <span>MATERIAL // {activeMat.name[lang].toUpperCase()}</span>
-            <span>{activeMat.spec}</span>
-          </div>
-        </div>
-
-        <div className="obsidian-swatches">
-          {materials.map((m, idx) => (
-            <button
-              key={m.spec}
-              type="button"
-              className={`swatch-btn ${materialIdx === idx ? 'is-active' : ''}`}
-              onClick={() => setMaterialIdx(idx)}
-            >
-              <span className="swatch-dot" style={{ background: m.swatch }} />
-              <span className="swatch-info">
-                <strong>{m.name[lang]}</strong>
-                <small>{m.spec}</small>
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* 2. NEXORA AI — Live Interactive AI Workspace & Dashboard Prototype */
-function NexoraAILab() {
-  const { lang } = useLanguage();
-  const [tab, setTab] = useState<'pipeline' | 'telemetry' | 'prompt'>('pipeline');
-  const [activeNode, setActiveNode] = useState(1);
-
-  const nodes = [
-    { id: 0, label: 'INGEST_CONTEXT', status: 'READY' },
-    { id: 1, label: 'SYNTHESIS_ENGINE', status: 'ACTIVE' },
-    { id: 2, label: 'OUTPUT_VALIDATION', status: 'STANDBY' },
-  ];
-
-  return (
-    <div className="lab-module">
-      <div className="lab-module__head">
-        <div>
-          <div className="section-index">
-            {lang === 'es' ? 'PROTOTIPO INTERACTIVO DE DASHBOARD' : 'INTERACTIVE DASHBOARD PROTOTYPE'}
-          </div>
-          <p className="lab-module__sub">
-            {lang === 'es'
-              ? 'Explora las vistas de la interfaz conceptual de Nexora AI y selecciona nodos del flujo.'
-              : 'Explore Nexora AI conceptual workspace views and interact with pipeline nodes.'}
-          </p>
-        </div>
-        <div className="lab-pill-group">
-          <button
-            type="button"
-            className={`filter-pill ${tab === 'pipeline' ? 'is-active' : ''}`}
-            onClick={() => setTab('pipeline')}
-          >
-            NEURAL PIPELINE
-          </button>
-          <button
-            type="button"
-            className={`filter-pill ${tab === 'telemetry' ? 'is-active' : ''}`}
-            onClick={() => setTab('telemetry')}
-          >
-            SYSTEM UI
-          </button>
-          <button
-            type="button"
-            className={`filter-pill ${tab === 'prompt' ? 'is-active' : ''}`}
-            onClick={() => setTab('prompt')}
-          >
-            PROMPT ENGINE
-          </button>
-        </div>
-      </div>
-
-      <div className="nexora-proto">
-        <div className="nexora-proto__bar">
-          <span className="nexora-dot" />
-          <span>NEXORA_OS // CONCEPT_WORKSPACE_V1</span>
-          <span className="nexora-proto__mode">{tab.toUpperCase()}</span>
-        </div>
-
-        <div className="nexora-proto__body">
-          {tab === 'pipeline' && (
-            <div className="nexora-nodes-row">
-              {nodes.map((node) => (
-                <button
-                  key={node.id}
-                  type="button"
-                  className={`nexora-node ${activeNode === node.id ? 'is-active' : ''}`}
-                  onClick={() => setActiveNode(node.id)}
-                >
-                  <span className="nexora-node__code">NODE_0{node.id + 1}</span>
-                  <strong>{node.label}</strong>
-                  <small>{activeNode === node.id ? 'SELECTED' : node.status}</small>
-                </button>
-              ))}
-            </div>
-          )}
-
-          {tab === 'telemetry' && (
-            <div className="nexora-telemetry-grid">
-              <div className="nexora-panel">
-                <small>INTERFACE LATENCY</small>
-                <strong>60 FPS UI</strong>
-              </div>
-              <div className="nexora-panel">
-                <small>DESIGN SYSTEM</small>
-                <strong>DARK GLASS / CHROME</strong>
-              </div>
-              <div className="nexora-panel">
-                <small>RESPONSIVE BREAKPOINTS</small>
-                <strong>DESKTOP · TABLET · MOBILE</strong>
-              </div>
-            </div>
-          )}
-
-          {tab === 'prompt' && (
-            <div className="nexora-prompt-box">
-              <code>
-                {lang === 'es'
-                  ? '> sistema.generar({ estilo: "arquitectura_oscura", contraste: "alto", acento: "#1E6BFF" })'
-                  : '> system.synthesize({ aesthetic: "dark_architecture", contrast: "high", accent: "#1E6BFF" })'}
-              </code>
-              <span className="nexora-prompt-status">
-                {lang === 'es'
-                  ? 'DEMOSTRACIÓN DE INTERFAZ CONCEPTUAL ACTIVA'
-                  : 'CONCEPTUAL INTERFACE DEMONSTRATION ACTIVE'}
-              </span>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-  );
 }
 
 /* 3. LUXURY PRODUCT CAMPAIGN — Interactive Campaign Variation & Aspect Studio */
@@ -311,184 +91,184 @@ function LuxuryCampaignLab() {
   );
 }
 
-/* 4. NEON PULSE — Interactive Kinetic Waveform & Festival Poster Synthesizer */
-function NeonPulseLab() {
-  const { lang } = useLanguage();
-  const [bpm, setBpm] = useState<118 | 132 | 145>(132);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let animId = 0;
-    let phase = 0;
-
-    const draw = () => {
-      const w = (canvas.width = canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 1.5));
-      const h = (canvas.height = canvas.clientHeight * Math.min(window.devicePixelRatio || 1, 1.5));
-
-      ctx.fillStyle = '#03050a';
-      ctx.fillRect(0, 0, w, h);
-
-      const speed = bpm / 3200;
-      for (let layer = 0; layer < 4; layer++) {
-        ctx.beginPath();
-        for (let x = 0; x <= w; x += 6) {
-          const nx = x / w;
-          const amp = (h * 0.18) * (1 - Math.abs(nx - 0.5) * 1.4);
-          const y = h * 0.5 + Math.sin(nx * (8 + layer * 3) + phase + layer) * amp;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = layer % 2 === 0 ? '#4da6ff' : 'rgba(217,228,245,0.6)';
-        ctx.lineWidth = layer === 0 ? 2.5 : 1.2;
-        ctx.stroke();
-      }
-
-      phase += speed;
-      animId = requestAnimationFrame(draw);
-    };
-
-    draw();
-    return () => cancelAnimationFrame(animId);
-  }, [bpm]);
-
-  return (
-    <div className="lab-module">
-      <div className="lab-module__head">
-        <div>
-          <div className="section-index">
-            {lang === 'es' ? 'SINTETIZADOR CINÉTICO DEL FESTIVAL' : 'KINETIC FESTIVAL VISUALIZER'}
-          </div>
-          <p className="lab-module__sub">
-            {lang === 'es'
-              ? 'Ajusta el tempo BPM para observar la respuesta visual del sistema Neon Pulse.'
-              : 'Adjust the BPM tempo to preview Neon Pulse kinetic wave pacing.'}
-          </p>
-        </div>
-        <div className="lab-pill-group">
-          {([118, 132, 145] as const).map((val) => (
-            <button
-              key={val}
-              type="button"
-              className={`filter-pill ${bpm === val ? 'is-active' : ''}`}
-              onClick={() => setBpm(val)}
-            >
-              {val} BPM
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="neon-synth-frame">
-        <canvas ref={canvasRef} className="neon-synth-canvas" />
-        <div className="neon-synth-overlay">
-          <span>NEON PULSE // AUDIO-VISUAL SYSTEM</span>
-          <span>TEMPO: {bpm} BPM</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* 5. UGC PERFORMANCE LAB — Interactive 9:16 Hook Matrix & Timeline Breakdown */
+/* 5. UGC PERFORMANCE LAB — Real Connected Gallery (reuses portfolio8Data — zero duplication!) */
 function UgcLab() {
   const { lang } = useLanguage();
-  const [hookIdx, setHookIdx] = useState(0);
+  const [gender, setGender] = useState<'ugc-men' | 'ugc-women'>('ugc-men');
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
-  const hooks = [
-    {
-      num: '01',
-      title: { en: 'VISUAL SHOCK HOOK', es: 'HOOK DE IMPACTO VISUAL' },
-      line: {
-        en: '"Stop scrolling if your product lighting still looks flat."',
-        es: '"Detente si tus videos de producto siguen viéndose planos."',
-      },
-      beats: ['0.0s Visual Hook', '1.8s Product Macro', '4.2s Value Demo', '6.8s Direct CTA'],
-    },
-    {
-      num: '02',
-      title: { en: 'PROBLEM → DEMO HOOK', es: 'HOOK PROBLEMA → DEMO' },
-      line: {
-        en: '"Here is how we turn raw clips into thumb-stopping ads."',
-        es: '"Así transformamos clips en bruto en anuncios que retienen."',
-      },
-      beats: ['0.0s Pain Point', '1.5s Split Demo', '4.0s Social Proof Frame', '6.5s Offer CTA'],
-    },
-    {
-      num: '03',
-      title: { en: 'AI B-ROLL TRANSITION', es: 'TRANSICIÓN B-ROLL CON IA' },
-      line: {
-        en: '"Watch the environment transform around the hero product."',
-        es: '"Mira cómo el entorno cambia alrededor del producto principal."',
-      },
-      beats: ['0.0s Whip Pan', '1.6s AI Scene Morph', '3.9s Kinetic Callouts', '6.4s Action CTA'],
-    },
-  ];
+  const menCat = PORTFOLIO_8_CATEGORIES.find((c) => c.slug === 'ugc-men');
+  const womenCat = PORTFOLIO_8_CATEGORIES.find((c) => c.slug === 'ugc-women');
+  const menItems: Portfolio8Item[] = menCat?.items ?? [];
+  const womenItems: Portfolio8Item[] = womenCat?.items ?? [];
+  const list: Portfolio8Item[] = gender === 'ugc-men' ? menItems : womenItems;
+  const activeItem = activeIdx !== null ? list[activeIdx] ?? null : null;
 
-  const active = hooks[hookIdx];
+  useEffect(() => {
+    if (activeIdx === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveIdx(null);
+      if (e.key === 'ArrowRight') setActiveIdx((prev) => (prev === null ? null : (prev + 1) % list.length));
+      if (e.key === 'ArrowLeft') setActiveIdx((prev) => (prev === null ? null : (prev - 1 + list.length) % list.length));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeIdx, list.length]);
+
+  const labels = {
+    desc:
+      lang === 'es'
+        ? 'Commercial UGC productions, TikTok Shop advertising and product-focused video content. Vídeos reales conectados desde E:\\usghombe y E:\\usgmujer (carga diferida por miniatura).'
+        : 'Commercial UGC productions, TikTok Shop advertising and product-focused video content. Real videos connected from E:\\usghombe and E:\\usgmujer (poster-first lazy loading).',
+    menTab: 'UGC MEN',
+    womenTab: 'UGC WOMEN',
+    prev: lang === 'es' ? '← ANT.' : '← PREV',
+    next: lang === 'es' ? 'SIG. →' : 'NEXT →',
+    close: lang === 'es' ? 'Cerrar reproductor' : 'Close player',
+  };
 
   return (
     <div className="lab-module">
       <div className="lab-module__head">
         <div>
-          <div className="section-index">
-            {lang === 'es' ? 'MATRIZ INTERACTIVA DE HOOKS 9:16' : 'INTERACTIVE 9:16 HOOK MATRIX'}
-          </div>
-          <p className="lab-module__sub">
-            {lang === 'es'
-              ? 'Selecciona una variación de apertura para inspeccionar la estructura de retención.'
-              : 'Select an opening hook variation to inspect the vertical pacing structure.'}
-          </p>
+          <div className="section-index">UGC PERFORMANCE LAB</div>
+          <p className="lab-module__sub">{labels.desc}</p>
         </div>
+      </div>
+
+      <div className="ugc-lab-tabs" role="tablist" aria-label="UGC Performance Lab galleries">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={gender === 'ugc-men'}
+          className={`ugc-lab-tab ${gender === 'ugc-men' ? 'is-active' : ''}`}
+          onClick={() => {
+            setGender('ugc-men');
+            setActiveIdx(null);
+          }}
+        >
+          <span>{labels.menTab}</span>
+          <span className="ugc-lab-tab__count">{menItems.length}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={gender === 'ugc-women'}
+          className={`ugc-lab-tab ${gender === 'ugc-women' ? 'is-active' : ''}`}
+          onClick={() => {
+            setGender('ugc-women');
+            setActiveIdx(null);
+          }}
+        >
+          <span>{labels.womenTab}</span>
+          <span className="ugc-lab-tab__count">{womenItems.length}</span>
+        </button>
       </div>
 
       <div className="ugc-lab-grid">
-        <div className="ugc-phone-mock">
-          <div className="ugc-phone-screen">
-            <span className="ugc-phone-tag">HOOK // {active.num}</span>
-            <p className="ugc-phone-quote">{active.line[lang]}</p>
-            <div className="ugc-phone-beats">
-              {active.beats.map((b) => (
-                <span key={b} className="ugc-beat-chip">
-                  {b}
-                </span>
-              ))}
+        {list.map((vid, idx) => (
+          <button
+            key={vid.id}
+            type="button"
+            className="ugc-lab-card"
+            onClick={() => setActiveIdx(idx)}
+            aria-label={`${vid.title} (${vid.res})`}
+          >
+            <div className="ugc-lab-card__media">
+              <img
+                src={vid.posterUrl}
+                alt={vid.title}
+                className="ugc-lab-card__img"
+                loading="lazy"
+                decoding="async"
+              />
+              <span className="ugc-lab-card__num">{String(vid.num).padStart(2, '0')}</span>
+              {vid.durationSec !== undefined && (
+                <span className="ugc-lab-card__dur">{Math.round(vid.durationSec)}s</span>
+              )}
+              <div className="ugc-lab-card__play" aria-hidden="true">
+                <span className="ugc-lab-card__play-circle">▶</span>
+              </div>
+            </div>
+            <div className="ugc-lab-card__body">
+              <h3 className="ugc-lab-card__title">{vid.title}</h3>
+              <p className="ugc-lab-card__file" title={vid.originalFile}>
+                {vid.originalFile}
+              </p>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      {activeItem && activeIdx !== null && (
+        <div
+          className="ugc-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeItem.title}
+          onClick={() => setActiveIdx(null)}
+        >
+          <div className="ugc-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="ugc-modal__head">
+              <div className="ugc-modal__title-wrap">
+                <div className="ugc-modal__cat">
+                  {gender === 'ugc-men' ? labels.menTab : labels.womenTab} · {String(activeItem.num).padStart(2, '0')}/{list.length}
+                </div>
+                <h3 className="ugc-modal__title">{activeItem.title}</h3>
+              </div>
+              <button
+                type="button"
+                className="ugc-modal__close"
+                aria-label={labels.close}
+                onClick={() => setActiveIdx(null)}
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="ugc-modal__player-wrap">
+              <video
+                key={activeItem.id}
+                src={activeItem.mediaUrl}
+                poster={activeItem.posterUrl}
+                controls
+                autoPlay
+                playsInline
+                preload="metadata"
+                className="ugc-modal__video"
+              />
+            </div>
+
+            <div className="ugc-modal__nav">
+              <button
+                type="button"
+                className="ugc-modal__nav-btn"
+                onClick={() => setActiveIdx((activeIdx - 1 + list.length) % list.length)}
+              >
+                {labels.prev}
+              </button>
+              <span className="ugc-modal__file" title={activeItem.originalFile}>
+                {activeItem.originalFile}
+              </span>
+              <button
+                type="button"
+                className="ugc-modal__nav-btn"
+                onClick={() => setActiveIdx((activeIdx + 1) % list.length)}
+              >
+                {labels.next}
+              </button>
             </div>
           </div>
         </div>
-
-        <div className="ugc-hook-selector">
-          {hooks.map((h, i) => (
-            <button
-              key={h.num}
-              type="button"
-              className={`ugc-hook-btn ${hookIdx === i ? 'is-active' : ''}`}
-              onClick={() => setHookIdx(i)}
-            >
-              <span>{h.num}</span>
-              <strong>{h.title[lang]}</strong>
-            </button>
-          ))}
-        </div>
-      </div>
+      )}
     </div>
   );
 }
 
 export function CaseStudyInteractiveLab({ projectId }: CaseStudyInteractiveLabProps) {
   switch (projectId) {
-    case 'obsidian-residence':
-      return <ObsidianResidenceLab />;
-    case 'nexora-ai':
-      return <NexoraAILab />;
     case 'luxury-product-campaign':
       return <LuxuryCampaignLab />;
-    case 'neon-pulse':
-      return <NeonPulseLab />;
     case 'ugc-performance-lab':
       return <UgcLab />;
     default:

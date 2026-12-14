@@ -30,3 +30,9 @@ dist-ssr
 
 # Local media backups (not for GitHub / production)
 local-backups/
+
+# Local UGC web previews (keep out of git until uploaded to R2)
+public/ugc/
+# Local 8-category portfolio web assets (staged in r2-staging/ for R2 upload)
+public/portfolio8/
+r2-staging/

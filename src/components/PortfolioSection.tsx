@@ -11,10 +11,9 @@ import { ProjectVisual } from './ProjectVisual';
 
 interface PortfolioSectionProps {
   onOpenProject: (projectId: string) => void;
-  onEnterUniverse?: () => void;
 }
 
-export function PortfolioSection({ onOpenProject, onEnterUniverse }: PortfolioSectionProps) {
+export function PortfolioSection({ onOpenProject }: PortfolioSectionProps) {
   const { lang, t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<'all' | PortfolioCategoryId>('all');
   const [showAllProjects, setShowAllProjects] = useState(false);
@@ -44,12 +43,6 @@ export function PortfolioSection({ onOpenProject, onEnterUniverse }: PortfolioSe
             <h2 className="section-title">{t.portfolio.title}</h2>
             <p className="section-lead">{t.portfolio.subtitle}</p>
           </div>
-          {onEnterUniverse && (
-            <button type="button" className="nav-universe-btn" onClick={onEnterUniverse}>
-              <span className="nav-universe-dot" aria-hidden="true" />
-              <span>{t.nav.universe}</span>
-            </button>
-          )}
         </div>
 
         {/* Category Filters */}
@@ -63,7 +56,9 @@ export function PortfolioSection({ onOpenProject, onEnterUniverse }: PortfolioSe
           >
             {t.portfolio.allFilter}
           </button>
-          {PORTFOLIO_CATEGORIES.map((cat) => (
+          {PORTFOLIO_CATEGORIES.filter((cat) =>
+            PORTFOLIO_PROJECTS.some((p) => p.categoryId === cat.id)
+          ).map((cat) => (
             <button
               key={cat.id}
               type="button"

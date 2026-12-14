@@ -1,0 +1,129 @@
+.brands-visual-wrap {
+  margin-top: 2.5rem;
+}
+
+.brands-showcase-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: 2rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 18px;
+  border: 1px solid rgba(217, 228, 245, 0.12);
+  background: linear-gradient(160deg, rgba(12, 16, 28, 0.92), rgba(5, 8, 15, 0.97));
+}
+
+@media (max-width: 1024px) {
+  .brands-showcase-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+.brands-showcase-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.brands-blocks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .brands-blocks-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.brand-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 228, 245, 0.13);
+  background: #060911;
+  text-decoration: none;
+  color: inherit;
+  min-height: 215px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.brand-block:hover {
+  border-color: rgba(77, 166, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+.brand-block__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.brand-block__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.brand-block:hover .brand-block__img {
+  transform: scale(1.05);
+}
+
+.brand-block__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 4, 7, 0.22) 0%,
+    rgba(3, 4, 7, 0.78) 62%,
+    rgba(3, 4, 7, 0.94) 100%
+  );
+}
+
+.brand-block__body {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.brand-block__eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4da6ff;
+}
+
+.brand-block__title {
+  margin: 0;
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f4f7fc;
+}
+
+.brand-block__desc {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: rgba(217, 228, 245, 0.78);
+}
+
+.brand-block__link {
+  margin-top: 0.3rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93c5fd;
+}

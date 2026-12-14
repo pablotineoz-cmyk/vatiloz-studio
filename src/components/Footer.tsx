@@ -2,11 +2,7 @@ import { CONTACT_CONFIG } from '../data/studioData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { InstagramIcon, TikTokIcon, YouTubeIcon } from './SocialIcons';
 
-interface FooterProps {
-  onEnterUniverse: () => void;
-}
-
-export function Footer({ onEnterUniverse }: FooterProps) {
+export function Footer() {
   const { t } = useLanguage();
 
   return (
@@ -45,13 +41,6 @@ export function Footer({ onEnterUniverse }: FooterProps) {
               <a href="#work" className="footer-link">
                 {t.footer.exploreLinks.portfolio}
               </a>
-              <button
-                type="button"
-                className="footer-link footer-link--btn"
-                onClick={onEnterUniverse}
-              >
-                {t.footer.exploreLinks.universe}
-              </button>
               <a href="#faq" className="footer-link">
                 {t.footer.exploreLinks.faq}
               </a>

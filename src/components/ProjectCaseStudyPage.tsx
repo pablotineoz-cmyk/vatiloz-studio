@@ -7,6 +7,7 @@ import {
 import { useLanguage } from '../i18n/LanguageContext';
 import { ProjectVisual } from './ProjectVisual';
 import { CaseStudyInteractiveLab } from './CaseStudyInteractiveLab';
+import { EditingTimelineBreakdown, ModularAdVariations } from './UgcInteractiveGallery';
 
 interface ProjectCaseStudyPageProps {
   project: PortfolioProject;
@@ -141,7 +142,7 @@ export function ProjectCaseStudyPage({
         </section>
 
         {/* Project-Specific Interactive Showcase Lab */}
-        {['obsidian-residence', 'nexora-ai', 'luxury-product-campaign', 'neon-pulse', 'ugc-performance-lab'].includes(
+        {['luxury-product-campaign', 'ugc-performance-lab'].includes(
           project.id
         ) && (
           <section className="case-section">
@@ -163,7 +164,11 @@ export function ProjectCaseStudyPage({
               </div>
 
               <div className="case-gallery-stage">
-                {activeSlide.imageUrl ? (
+                {activeSlide.id === 'ugc-cut' ? (
+                  <EditingTimelineBreakdown />
+                ) : activeSlide.id === 'ugc-var' ? (
+                  <ModularAdVariations />
+                ) : activeSlide.imageUrl ? (
                   <img
                     src={activeSlide.imageUrl}
                     alt={activeSlide.title[lang]}
@@ -213,19 +218,35 @@ export function ProjectCaseStudyPage({
               <div className="ba-stage">
                 {/* Final Direction Layer (Base) */}
                 <div className="ba-layer ba-layer--after">
-                  <ProjectVisual project={project} />
+                  {project.beforeAfter.afterImage ? (
+                    <img
+                      src={project.beforeAfter.afterImage}
+                      alt={t.portfolio.showcase.finalStage}
+                      style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#030407' }}
+                    />
+                  ) : (
+                    <ProjectVisual project={project} />
+                  )}
                   <div className="ba-label ba-label--right">
                     <span>{t.portfolio.showcase.finalStage}</span>
                     <small>{project.beforeAfter.afterSummary[lang]}</small>
                   </div>
                 </div>
 
-                {/* Concept / Wireframe Layer (Clipped) */}
+                {/* Concept / Original Layer (Clipped) */}
                 <div
                   className="ba-layer ba-layer--before"
                   style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
                 >
-                  <div className="ba-wireframe-grid" aria-hidden="true" />
+                  {project.beforeAfter.beforeImage ? (
+                    <img
+                      src={project.beforeAfter.beforeImage}
+                      alt={t.portfolio.showcase.conceptStage}
+                      style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#030407' }}
+                    />
+                  ) : (
+                    <div className="ba-wireframe-grid" aria-hidden="true" />
+                  )}
                   <div className="ba-label ba-label--left">
                     <span>{t.portfolio.showcase.conceptStage}</span>
                     <small>{project.beforeAfter.beforeSummary[lang]}</small>

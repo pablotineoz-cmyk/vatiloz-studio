@@ -54,6 +54,8 @@ export interface PortfolioProject {
   beforeAfter?: {
     beforeSummary: Record<Language, string>;
     afterSummary: Record<Language, string>;
+    beforeImage?: string;
+    afterImage?: string;
   };
 }
 
@@ -93,36 +95,6 @@ export const SHOWREEL_CONFIG = {
   posterUrl: '/media/showreel-poster.jpg',
 };
 
-export interface UniversePortal {
-  num: string;
-  id: string;
-  label: Record<Language, string>;
-  projectId: string;
-}
-
-export const UNIVERSE_PORTALS: UniversePortal[] = [
-  { num: '01', id: 'ai-film', label: { en: 'AI FILM', es: 'CINE IA' }, projectId: 'obsidian-horizon' },
-  {
-    num: '02',
-    id: 'creative-ads',
-    label: { en: 'CREATIVE ADS', es: 'ANUNCIOS CREATIVOS' },
-    projectId: 'luxury-product-campaign',
-  },
-  { num: '03', id: '3d-cgi', label: { en: '3D & CGI', es: '3D Y CGI' }, projectId: 'obsidian-residence' },
-  {
-    num: '04',
-    id: 'web-experiences',
-    label: { en: 'WEB EXPERIENCES', es: 'EXPERIENCIAS WEB' },
-    projectId: 'nexora-ai',
-  },
-  {
-    num: '05',
-    id: 'social-content',
-    label: { en: 'SOCIAL CONTENT', es: 'CONTENIDO SOCIAL' },
-    projectId: 'ugc-performance-lab',
-  },
-];
-
 export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
   { id: 'ai-cinema', num: '01', label: { en: 'AI CINEMA', es: 'CINE IA' } },
   { id: 'commercial-video', num: '02', label: { en: 'COMMERCIAL VIDEO', es: 'VIDEO COMERCIAL' } },
@@ -133,249 +105,12 @@ export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
 ];
 
 export const FEATURED_PROJECT_IDS = [
-  'obsidian-residence',
-  'nexora-ai',
   'luxury-product-campaign',
+  'obsidian-horizon',
+  'ugc-performance-lab',
 ] as const;
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
-  {
-    id: 'obsidian-residence',
-    title: 'OBSIDIAN RESIDENCE',
-    year: '2026',
-    categoryId: '3d-cgi',
-    nature: 'conceptual_demo',
-    aspect: 'wide',
-    visualTheme: 'monolith',
-    projectTypeForInquiry: '3D / CGI',
-    shortDesc: {
-      en: 'Futuristic luxury architectural concept featuring cinematic 3D renders, material exploration, interior and exterior scenes, and a bespoke presentation site.',
-      es: 'Concepto arquitectónico futurista de lujo con renders 3D cinematográficos, exploración de materiales, escenas interiores y exteriores y sitio web de presentación.',
-    },
-    concept: {
-      en: 'An architectural monolith carved from dark basalt, brushed titanium, and warm recessed light—designed to demonstrate how real-estate and architecture brands can present unbuilt properties as emotional digital experiences.',
-      es: 'Un monolito arquitectónico esculpido en basalto oscuro, titanio cepillado y luz cálida empotrada—diseñado para demostrar cómo marcas inmobiliarias y arquitectónicas pueden presentar propiedades como experiencias digitales.',
-    },
-    objective: {
-      en: 'Combine photorealistic architectural storytelling, tactile material studies, and an editorial web showcase into one cohesive launch system.',
-      es: 'Combinar narrativa arquitectónica, estudios táctiles de materiales y una web editorial en un único sistema de lanzamiento.',
-    },
-    contribution: {
-      en: '3D architectural art direction, lighting & material studies, camera choreography, and interactive web presentation.',
-      es: 'Dirección de arte arquitectónica 3D, estudios de iluminación y materiales, coreografía de cámara y presentación web interactiva.',
-    },
-    approach: {
-      en: 'Blender / Cinema 4D lighting principles, Three.js spatial staging, GSAP editorial transitions, React + TypeScript.',
-      es: 'Principios de iluminación Blender / Cinema 4D, puesta en escena espacial en Three.js, transiciones GSAP, React + TypeScript.',
-    },
-    deliverable: {
-      en: 'Architectural 3D render suite, material study gallery, teaser film concept, and interactive launch website.',
-      es: 'Suite de renders arquitectónicos 3D, galería de materiales, teaser conceptual y sitio web interactivo.',
-    },
-    deliverablesList: {
-      en: [
-        'Exterior & interior 3D architectural scenes',
-        'Basalt, smoked glass & brushed chrome material exploration',
-        'Interactive architectural storytelling web experience',
-        'Cinematic camera flythrough teaser slot',
-      ],
-      es: [
-        'Escenas arquitectónicas 3D exteriores e interiores',
-        'Exploración de materiales en basalto, vidrio ahumado y cromo',
-        'Experiencia web interactiva de narrativa arquitectónica',
-        'Slot de teaser cinematográfico de recorrido de cámara',
-      ],
-    },
-    processSteps: [
-      {
-        num: '01',
-        title: { en: 'Architectural Massing', es: 'Volumetría Arquitectónica' },
-        detail: {
-          en: 'Blocked monumental cantilever volumes and sightlines against a nocturnal horizon.',
-          es: 'Bloqueo de volúmenes en voladizo y líneas visuales frente a un horizonte nocturno.',
-        },
-      },
-      {
-        num: '02',
-        title: { en: 'Material & Lighting Pass', es: 'Materiales e Iluminación' },
-        detail: {
-          en: 'Balanced dark volcanic stone against reflective water planes and subtle electric-blue rim accents.',
-          es: 'Equilibrio entre piedra volcánica oscura, láminas de agua reflectantes y acentos en azul eléctrico.',
-        },
-      },
-      {
-        num: '03',
-        title: { en: 'Editorial Web Framing', es: 'Encuadre Web Editorial' },
-        detail: {
-          en: 'Built a calm, high-contrast presentation interface tailored to luxury buyers.',
-          es: 'Construcción de una interfaz de alto contraste pensada para compradores exigentes.',
-        },
-      },
-    ],
-    gallery: [
-      {
-        id: 'obs-ext',
-        title: { en: '01 / NOCTURNAL EXTERIOR MONOLITH', es: '01 / MONOLITO EXTERIOR NOCTURNO' },
-        caption: {
-          en: 'Cantilevered obsidian volume hovering above a dark reflecting pool.',
-          es: 'Volumen de obsidiana en voladizo suspendido sobre un espejo de agua oscuro.',
-        },
-        theme: 'monolith',
-      },
-      {
-        id: 'obs-int',
-        title: { en: '02 / DOUBLE-HEIGHT ATRIUM', es: '02 / ATRIO DE DOBLE ALTURA' },
-        caption: {
-          en: 'Minimalist interior study with architectural light slits and chrome detailing.',
-          es: 'Estudio interior minimalista con ranuras de luz arquitectónica y detalles cromados.',
-        },
-        theme: 'cinema',
-      },
-      {
-        id: 'obs-mat',
-        title: { en: '03 / MATERIAL EXPLORATION', es: '03 / EXPLORACIÓN DE MATERIALES' },
-        caption: {
-          en: 'Close-range PBR surface study: honed basalt, smoked glass, and brushed titanium.',
-          es: 'Estudio PBR cercano: basalto mate, cristal ahumado y titanio cepillado.',
-        },
-        theme: 'chrome',
-      },
-      {
-        id: 'obs-web',
-        title: { en: '04 / DIGITAL PRESENTATION SITE', es: '04 / SITIO WEB DE PRESENTACIÓN' },
-        caption: {
-          en: 'Interactive property showcase designed for private client walkthroughs.',
-          es: 'Presentación digital interactiva diseñada para recorridos privados.',
-        },
-        theme: 'web',
-      },
-    ],
-    hasBeforeAfter: true,
-    beforeAfter: {
-      beforeSummary: {
-        en: 'Raw architectural massing wireframe & spatial proportion grid.',
-        es: 'Wireframe inicial de volumetría arquitectónica y retícula espacial.',
-      },
-      afterSummary: {
-        en: 'Full nocturnal PBR lighting, reflective surfaces & editorial web framing.',
-        es: 'Iluminación PBR nocturna completa, superficies reflectantes y acabado editorial.',
-      },
-    },
-  },
-  {
-    id: 'nexora-ai',
-    title: 'NEXORA AI',
-    year: '2026',
-    categoryId: 'web-experiences',
-    nature: 'conceptual_demo',
-    aspect: 'wide',
-    visualTheme: 'web',
-    projectTypeForInquiry: 'Web Design',
-    shortDesc: {
-      en: 'Fictional AI technology startup featuring a premium landing page, animated hero, interactive dashboard prototype, and responsive product UI.',
-      es: 'Startup ficticia de tecnología IA con landing page premium, hero animado, prototipo de dashboard interactivo y diseño UI/UX responsivo.',
-    },
-    concept: {
-      en: 'Designed to show how an ambitious AI SaaS product can command authority on day one—pairing a dark glassmorphic interface with clear product storytelling instead of generic startup templates.',
-      es: 'Diseñado para mostrar cómo un producto SaaS de IA puede proyectar autoridad desde el primer segundo, combinando interfaz oscura de precisión con narrativa clara.',
-    },
-    objective: {
-      en: 'Translate complex AI workflow capabilities into a fast, intuitive landing experience and interactive workspace prototype.',
-      es: 'Traducir capacidades complejas de IA en una landing page rápida e intuitiva junto a un prototipo interactivo de producto.',
-    },
-    contribution: {
-      en: 'Brand UI direction, animated hero architecture, interactive dashboard prototype, and responsive frontend engineering.',
-      es: 'Dirección visual UI, arquitectura de hero animado, prototipo interactivo de dashboard e ingeniería frontend responsiva.',
-    },
-    approach: {
-      en: 'React, TypeScript, GSAP motion choreography, modular design tokens, responsive CSS grid.',
-      es: 'React, TypeScript, coreografía de movimiento con GSAP, tokens modulares y grid responsivo.',
-    },
-    deliverable: {
-      en: 'Flagship SaaS landing page, interactive dashboard prototype & component system.',
-      es: 'Landing page principal SaaS, prototipo de dashboard interactivo y sistema de componentes.',
-    },
-    deliverablesList: {
-      en: [
-        'Animated product hero & conversion-focused landing page',
-        'Interactive AI workspace dashboard prototype',
-        'Feature demonstration modules & pricing architecture',
-        'Responsive desktop, tablet & mobile UI system',
-      ],
-      es: [
-        'Hero de producto animado y landing page orientada a conversión',
-        'Prototipo interactivo de dashboard de trabajo con IA',
-        'Módulos de demostración de funciones y estructura comercial',
-        'Sistema UI responsivo para escritorio, tablet y móvil',
-      ],
-    },
-    processSteps: [
-      {
-        num: '01',
-        title: { en: 'Product Positioning', es: 'Posicionamiento de Producto' },
-        detail: {
-          en: 'Structured the headline hierarchy, value proposition, and conversion path.',
-          es: 'Estructuración de jerarquía de titulares, propuesta de valor y ruta de conversión.',
-        },
-      },
-      {
-        num: '02',
-        title: { en: 'Dashboard Prototyping', es: 'Prototipado de Dashboard' },
-        detail: {
-          en: 'Designed live-feeling prompt pipelines, telemetry panels, and keyboard-first controls.',
-          es: 'Diseño de paneles de telemetría, pipelines de prompts y controles rápidos.',
-        },
-      },
-      {
-        num: '03',
-        title: { en: 'Motion & Responsiveness', es: 'Motion y Adaptación' },
-        detail: {
-          en: 'Added restrained micro-interactions and tested fluid breakpoints across viewports.',
-          es: 'Microinteracciones cuidadas y validación fluida en todos los tamaños de pantalla.',
-        },
-      },
-    ],
-    gallery: [
-      {
-        id: 'nex-hero',
-        title: { en: '01 / ANIMATED PRODUCT HERO', es: '01 / HERO DE PRODUCTO ANIMADO' },
-        caption: {
-          en: 'High-contrast above-the-fold composition with electric-blue focal accents.',
-          es: 'Composición inicial de alto contraste con acentos focales en azul eléctrico.',
-        },
-        theme: 'web',
-      },
-      {
-        id: 'nex-dash',
-        title: { en: '02 / INTERACTIVE DASHBOARD PROTOTYPE', es: '02 / PROTOTIPO DE DASHBOARD' },
-        caption: {
-          en: 'Modular node workspace and real-time status panels.',
-          es: 'Espacio de trabajo modular por nodos y paneles de estado en tiempo real.',
-        },
-        theme: 'motion',
-      },
-      {
-        id: 'nex-mob',
-        title: { en: '03 / RESPONSIVE MOBILE UI', es: '03 / INTERFAZ MÓVIL RESPONSIVA' },
-        caption: {
-          en: 'Touch-friendly navigation and streamlined mobile feature cards.',
-          es: 'Navegación táctil y tarjetas de producto adaptadas a móvil.',
-        },
-        theme: 'vertical',
-      },
-    ],
-    hasBeforeAfter: true,
-    beforeAfter: {
-      beforeSummary: {
-        en: 'Low-fidelity UX wireframe & information architecture blocks.',
-        es: 'Wireframe UX de baja fidelidad y arquitectura de información.',
-      },
-      afterSummary: {
-        en: 'Refined dark UI with glass surfaces, typography hierarchy & interactive states.',
-        es: 'Interfaz oscura refinada con superficies vítreas, tipografía y estados interactivos.',
-      },
-    },
-  },
   {
     id: 'luxury-product-campaign',
     title: 'LUXURY PRODUCT CAMPAIGN',
@@ -384,6 +119,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     nature: 'conceptual_demo',
     aspect: 'square',
     visualTheme: 'chrome',
+    imageUrl: 'https://pub-9deccd51777f4b00917abf89e9ae68a0.r2.dev/08-project-velocity.webp',
+    videoUrl: 'https://pub-9deccd51777f4b00917abf89e9ae68a0.r2.dev/08-project-velocity.mp4',
     projectTypeForInquiry: 'AI Video',
     shortDesc: {
       en: 'Premium product advertising concept uniting CGI-inspired visuals, AI-generated creative variations, a campaign landing page, and short-form social ads.',
@@ -481,118 +218,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     hasBeforeAfter: true,
     beforeAfter: {
       beforeSummary: {
-        en: 'Storyboard beat sheet & raw ungraded product silhouette.',
-        es: 'Storyboard por beats y silueta base sin etalonaje.',
+        en: 'Original 4-frame fashion lookbook reference.',
+        es: 'Referencia original del collage de moda de 4 planos.',
       },
       afterSummary: {
-        en: 'Finished commercial frame with studio reflections, LUT grade & motion callouts.',
-        es: 'Frame comercial terminado con reflejos de estudio, etalonaje y callouts en movimiento.',
+        en: 'Final adapted lookbook with warm European street styling and cohesive lighting.',
+        es: 'Lookbook final adaptado con locaciones europeas cálidas e iluminación cohesiva.',
       },
+      beforeImage: '/concept-final/cf-01-before.webp',
+      afterImage: '/concept-final/cf-01-after.webp',
     },
-  },
-  {
-    id: 'neon-pulse',
-    title: 'NEON PULSE',
-    year: '2026',
-    categoryId: 'motion-design',
-    nature: 'conceptual_demo',
-    aspect: 'square',
-    visualTheme: 'motion',
-    projectTypeForInquiry: 'Motion Design',
-    shortDesc: {
-      en: 'Futuristic electronic music festival brand concept with 3D visual identity, animated logo, cinematic teaser, digital poster, and event landing page.',
-      es: 'Concepto de marca para festival de música electrónica futurista con identidad 3D, logo animado, teaser cinematográfico, póster digital y web del evento.',
-    },
-    concept: {
-      en: 'An audiovisual festival identity driven by kinetic wave geometry, razor-sharp electric-blue pulses, and a cohesive visual language spanning stage teasers, posters, and ticket landing pages.',
-      es: 'Identidad audiovisual de festival impulsada por geometría cinética de ondas, pulsos en azul eléctrico y un lenguaje visual unificado para teasers, pósters y web.',
-    },
-    objective: {
-      en: 'Build a complete event visual system where motion design, 3D typography, and digital web experience feel unmistakably unified.',
-      es: 'Construir un sistema visual completo de evento donde motion design, 3D y experiencia web funcionen como una sola pieza.',
-    },
-    contribution: {
-      en: 'Festival visual identity, animated logo concept, teaser motion direction, digital poster system, and event landing page.',
-      es: 'Identidad visual del festival, concepto de logo animado, dirección de teaser, sistema de póster digital y landing del evento.',
-    },
-    approach: {
-      en: 'Kinetic typography, 3D audio-inspired wave shaders, GSAP transitions, high-contrast poster layout.',
-      es: 'Tipografía cinética, shaders de ondas 3D, transiciones GSAP y diseño de póster de alto contraste.',
-    },
-    deliverable: {
-      en: '3D brand identity kit, animated logo loop, digital poster & event landing page.',
-      es: 'Kit de identidad 3D, loop de logo animado, póster digital y landing page del evento.',
-    },
-    deliverablesList: {
-      en: [
-        '3D kinetic emblem & animated logo reveal',
-        'Cinematic festival teaser sequence',
-        'Vertical animated digital poster',
-        'Event lineup & ticket-ready landing page',
-      ],
-      es: [
-        'Emblema cinético 3D y reveal de logo animado',
-        'Secuencia teaser cinematográfica del festival',
-        'Póster digital vertical animado',
-        'Landing page del evento lista para cartel y entradas',
-      ],
-    },
-    processSteps: [
-      {
-        num: '01',
-        title: { en: 'Sonic & Visual System', es: 'Sistema Sonoro y Visual' },
-        detail: {
-          en: 'Translated electronic tempo into rhythmic motion curves and electric-blue strobes.',
-          es: 'Traducción del ritmo electrónico en curvas de movimiento y pulsos azul eléctrico.',
-        },
-      },
-      {
-        num: '02',
-        title: { en: '3D Emblem & Poster', es: 'Emblema 3D y Póster' },
-        detail: {
-          en: 'Crafted metallic wave forms and editorial Swiss-grid typography for event posters.',
-          es: 'Creación de ondas metálicas y tipografía suiza editorial para pósters del evento.',
-        },
-      },
-      {
-        num: '03',
-        title: { en: 'Event Web Experience', es: 'Experiencia Web del Evento' },
-        detail: {
-          en: 'Integrated teaser playback, lineup hierarchy, and interactive motion accents.',
-          es: 'Integración de teaser, jerarquía de cartel y acentos interactivos en movimiento.',
-        },
-      },
-    ],
-    gallery: [
-      {
-        id: 'np-logo',
-        title: { en: '01 / ANIMATED 3D EMBLEM', es: '01 / EMBLEMA 3D ANIMADO' },
-        caption: {
-          en: 'Sculpted chrome waveform emblem with electric-blue pulse highlights.',
-          es: 'Emblema de onda cromada con destellos en azul eléctrico.',
-        },
-        theme: 'motion',
-      },
-      {
-        id: 'np-poster',
-        title: { en: '02 / DIGITAL EVENT POSTER', es: '02 / PÓSTER DIGITAL DEL EVENTO' },
-        caption: {
-          en: 'Editorial typographic grid designed for social announcements and LED totems.',
-          es: 'Retícula tipográfica editorial para anuncios en redes y tótems LED.',
-        },
-        theme: 'vertical',
-      },
-      {
-        id: 'np-web',
-        title: { en: '03 / FESTIVAL LANDING PAGE', es: '03 / LANDING PAGE DEL FESTIVAL' },
-        caption: {
-          en: 'Immersive dark-mode event hub with stage schedule and teaser preview.',
-          es: 'Portal oscuro inmersivo con programación de escenarios y vista previa de teaser.',
-        },
-        theme: 'web',
-      },
-    ],
-    hasBeforeAfter: false,
   },
   {
     id: 'ugc-performance-lab',
@@ -602,6 +237,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     nature: 'conceptual_demo',
     aspect: 'portrait',
     visualTheme: 'vertical',
+    videoUrl: '/portfolio8/ugc-men/ugc-men-01.mp4',
     projectTypeForInquiry: 'UGC / Social Ads',
     shortDesc: {
       en: 'Commercial advertising showcase featuring TikTok Shop-style product videos, scroll-stopping hooks, editing breakdowns, and modular creative variations.',
@@ -676,6 +312,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
           es: 'Frame de apertura 9:16 de alto contraste diseñado para claridad inmediata.',
         },
         theme: 'vertical',
+        imageUrl: '/portfolio8/ugc-men/ugc-men-01.webp',
       },
       {
         id: 'ugc-cut',
@@ -699,13 +336,15 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     hasBeforeAfter: true,
     beforeAfter: {
       beforeSummary: {
-        en: 'Unedited raw product clips & static voiceover script.',
-        es: 'Clips de producto sin editar y guion estático.',
+        en: 'Original reference slide before brand adaptation.',
+        es: 'Referencia inicial antes de la adaptación de marca.',
       },
       afterSummary: {
-        en: 'Tightly paced 9:16 ad with kinetic typography, SFX punctuation & hook variants.',
-        es: 'Anuncio 9:16 con ritmo ágil, tipografía cinética, diseño sonoro y variantes de hook.',
+        en: 'Final adapted carousel slide ready for social publishing.',
+        es: 'Lámina final adaptada y lista para publicación en redes.',
       },
+      beforeImage: '/concept-final/cf-02-before.webp',
+      afterImage: '/concept-final/cf-02-after.webp',
     },
   },
   // Preserved Experimental & Speculative Concepts
@@ -717,6 +356,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     nature: 'concept',
     aspect: 'square',
     visualTheme: 'web',
+    videoUrl: 'https://pub-9deccd51777f4b00917abf89e9ae68a0.r2.dev/07-sonar-feel-the-future.mp4',
     projectTypeForInquiry: 'Web Design',
     shortDesc: {
       en: 'Interactive spatial operating system identity built with custom GLSL liquid-metal shaders and tactile micro-motion.',
@@ -774,59 +414,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ],
   },
   {
-    id: 'kinetic-chrome-09',
-    title: 'KINETIC CHROME 09',
-    year: '2026',
-    categoryId: '3d-cgi',
-    nature: 'experiment',
-    aspect: 'square',
-    visualTheme: 'chrome',
-    projectTypeForInquiry: '3D / CGI',
-    shortDesc: {
-      en: 'Cinema-grade procedural sculpture series exploring high-contrast specular chrome and electric-blue refraction.',
-      es: 'Serie escultórica procedural de estética cinematográfica explorando cromo especular y refracción azul eléctrica.',
-    },
-    concept: {
-      en: 'Procedural sculpture R&D pushing real-time metallic and glass rendering inside the browser.',
-      es: 'I+D escultórico procedural llevando el renderizado metálico y cristalino en tiempo real dentro del navegador.',
-    },
-    objective: {
-      en: 'Push real-time metallic and glass rendering inside the browser to match high-end studio CGI lighting.',
-      es: 'Llevar el renderizado metálico y cristalino en tiempo real al nivel de iluminación de un estudio CGI.',
-    },
-    contribution: {
-      en: 'Procedural 3D sculpting, studio PMREM environment lighting, and custom Fresnel shaders.',
-      es: 'Escultura 3D procedural, iluminación de estudio PMREM y shaders Fresnel personalizados.',
-    },
-    approach: {
-      en: 'Three.js PBR, custom GLSL vertex displacement, UnrealBloom.',
-      es: 'Three.js PBR, desplazamiento de vértices GLSL y UnrealBloom controlado.',
-    },
-    deliverable: {
-      en: 'Real-time WebGL sculpture & 4K motion loops.',
-      es: 'Escultura WebGL en tiempo real y loops de movimiento en 4K.',
-    },
-    deliverablesList: {
-      en: ['Procedural WebGL sculpture', 'Studio PMREM lighting rig', 'Controlled bloom pipeline'],
-      es: ['Escultura procedural WebGL', 'Esquema de iluminación PMREM', 'Pipeline de bloom controlado'],
-    },
-    processSteps: [
-      {
-        num: '01',
-        title: { en: 'Procedural Form', es: 'Forma Procedural' },
-        detail: { en: 'Harmonic vertex wave displacement on torus-knot geometry.', es: 'Desplazamiento armónico de vértices en geometría toroidal.' },
-      },
-    ],
-    gallery: [
-      {
-        id: 'kc-1',
-        title: { en: '01 / LIQUID CHROME STUDY', es: '01 / ESTUDIO CROMO LÍQUIDO' },
-        caption: { en: 'Studio softbox reflections on organic chrome.', es: 'Reflejos de estudio sobre cromo orgánico.' },
-        theme: 'chrome',
-      },
-    ],
-  },
-  {
     id: 'obsidian-horizon',
     title: 'OBSIDIAN HORIZON',
     year: '2026',
@@ -834,6 +421,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     nature: 'speculative',
     aspect: 'square',
     visualTheme: 'cinema',
+    videoUrl: '/portfolio8/motivational/motivational-01.mp4',
     projectTypeForInquiry: 'AI Video',
     shortDesc: {
       en: 'Speculative AI-cinema brand film combining synthetic environments, atmospheric sound design, and editorial pacing.',

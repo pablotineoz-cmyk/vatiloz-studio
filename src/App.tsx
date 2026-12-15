@@ -285,7 +285,33 @@ function StudioExperience() {
         {/* 03 // PORTFOLIO (FEATURED WORK + CASE STUDY ROUTES) */}
         <PortfolioSection onOpenProject={openProjectPage} />
 
-        {/* 04 // SERVICES & CREATIVE SOLUTIONS (moved up for commercial clarity) */}
+        {/* 04 // R2 VIDEO REELS & CUTS (25 VIDEOS + WEBP POSTERS) */}
+        <VideoReelSection />
+
+        {/* 05 // UNIFIED 8-CATEGORY REAL PORTFOLIO SHOWCASE */}
+        <PortfolioEightCategoriesSection />
+
+        {/* 06 // MOTION & VIDEO PREVIEW + 07 // CONCEPT TO FINAL */}
+        <MotionAndConceptSection />
+
+        {/* 08 // CREATIVE DESIGN VISUAL GALLERY (COMPACT 6 FEATURED / 15 EXPANDABLE) */}
+        <CreativeDesignGallerySection />
+
+        {/* 09 // DIGITAL EXPERIENCES & CASE STUDIES */}
+        <DigitalExperiencesSection />
+
+        {/* 10 // COMMERCIAL PROCESS */}
+        <ProcessAndLabSection />
+
+        {/* 11 // ABOUT + 11B // AGENCY + 11C // TRUST PILLARS */}
+        <AboutAgencyTrustSection
+          onPartnerClick={() => navigateToInquiryWithType('Agency Partnership')}
+        />
+
+        {/* 12 // FAQ */}
+        <FaqSection />
+
+        {/* 13 // SERVICES + 13B // SOLUTIONS & PACKAGES (immediately before Contact) */}
         <ServicesSection
           onSelectService={navigateToInquiryWithType}
           onSelectPackage={(packageTitle, projectType) =>
@@ -293,33 +319,7 @@ function StudioExperience() {
           }
         />
 
-        {/* 05 // DIGITAL EXPERIENCES & CASE STUDIES */}
-        <DigitalExperiencesSection />
-
-        {/* 06 // UNIFIED 8-CATEGORY REAL PORTFOLIO SHOWCASE */}
-        <PortfolioEightCategoriesSection />
-
-        {/* 07 // R2 VIDEO REELS & CUTS (21 VIDEOS + WEBP POSTERS) */}
-        <VideoReelSection />
-
-        {/* 08 // MOTION & VIDEO PREVIEW + 09 // CONCEPT TO FINAL */}
-        <MotionAndConceptSection />
-
-        {/* 10 // CREATIVE DESIGN VISUAL GALLERY (COMPACT 6 FEATURED / 15 EXPANDABLE) */}
-        <CreativeDesignGallerySection />
-
-        {/* 11 // COMMERCIAL PROCESS */}
-        <ProcessAndLabSection />
-
-        {/* 07 // ABOUT + 08 // AGENCY + 09 // TRUST PILLARS */}
-        <AboutAgencyTrustSection
-          onPartnerClick={() => navigateToInquiryWithType('Agency Partnership')}
-        />
-
-        {/* 10 // FAQ */}
-        <FaqSection />
-
-        {/* 11 // CLIENT CONVERSION & CONTACT FORM */}
+        {/* 14 // CLIENT CONVERSION & CONTACT FORM */}
         <ContactSection
           preselectedProjectType={preselectedProjectType}
           preselectedPackage={preselectedPackage}

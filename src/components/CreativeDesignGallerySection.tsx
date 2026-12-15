@@ -13,7 +13,7 @@ export function CreativeDesignGallerySection() {
   const activeItem = activeIndex !== null ? CREATIVE_DESIGN_GALLERY_ITEMS[activeIndex] ?? null : null;
 
   const copy = {
-    index: lang === 'es' ? '10 / DISEÑO CREATIVO' : '10 / CREATIVE DESIGN',
+    index: lang === 'es' ? '08 / DISEÑO CREATIVO' : '08 / CREATIVE DESIGN',
     badge: lang === 'es' ? '15 OBRAS SELECCIONADAS' : '15 SELECTED WORKS',
     title: lang === 'es' ? 'DISEÑO CREATIVO' : 'CREATIVE DESIGN',
     subtitle:
